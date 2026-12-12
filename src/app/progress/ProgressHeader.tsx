@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import Link from "next/link";
 import { useState } from "react";
 import stages from "../curriculum.json";
@@ -25,8 +26,8 @@ export function ProgressHeader() {
     <header className={styles.header}>
       <div className={styles.headerInner}>
         <Link href="/" className={styles.brand}>
-          <span className={styles.gem} aria-hidden="true" />
-          Visual DSA — Progress &amp; Library
+          <Image src="/icon.png" className={styles.brandMark} alt="" width={30} height={30} />
+          Patternify Lab — Progress &amp; Library
         </Link>
         <nav className={styles.nav} aria-label="Main navigation">
           {nav.map(({ href, label, icon }) => (

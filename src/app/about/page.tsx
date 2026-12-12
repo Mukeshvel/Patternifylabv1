@@ -4,7 +4,7 @@ import { Eyebrow } from "@/components/section-heading";
 
 export const metadata: Metadata = {
   title: "About and Contribute",
-  description: "Learn how Visual DSA is structured and how to propose learning content."
+  description: "Learn how Patternify Lab is structured and how to propose learning content."
 };
 
 export default function AboutPage() {
@@ -12,9 +12,9 @@ export default function AboutPage() {
     <div className="pageWrap">
       <section className="pageIntro">
         <Eyebrow>Open learning, built together</Eyebrow>
-        <h1 className="pageTitle">About Visual DSA</h1>
+        <h1 className="pageTitle">About Patternify Lab</h1>
         <p>
-          Visual DSA is a free, open-source learning platform for algorithmic thinking. It connects
+          Patternify Lab is a free, open-source learning platform for algorithmic thinking. It connects
           clear concepts, visual explanations, pattern recognition, and independent practice.
         </p>
       </section>

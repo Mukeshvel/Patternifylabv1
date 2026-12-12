@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useState } from "react";
@@ -24,12 +25,10 @@ export function SiteHeader() {
   return (
     <header className="siteHeader">
       <div className="headerInner">
-        <Link className="brand" href="/" aria-label="Visual DSA home" onClick={() => setMenuOpen(false)}>
-          <span className="brandMark" aria-hidden="true">
-            v
-          </span>
+        <Link className="brand" href="/" aria-label="Patternify Lab home" onClick={() => setMenuOpen(false)}>
+          <Image src="/icon.png" className="brandMark" alt="" width={36} height={36} />
           <span>
-            Visual DSA
+            Patternify Lab
             <span className="brandSub"> · learn by seeing</span>
           </span>
         </Link>
@@ -52,9 +51,7 @@ export function SiteHeader() {
               item.href === "/"
                 ? pathname === "/"
                 : pathname === item.href || pathname.startsWith(item.href + "/");
-            if (pathname === "/progress") return <ProgressHeader />;
-
-  return (
+            return (
               <Link
                 key={item.href}
                 className={"navLink" + (active ? " navLinkActive" : "")}

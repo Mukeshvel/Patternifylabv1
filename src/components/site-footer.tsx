@@ -5,7 +5,7 @@ export function SiteFooter() {
     <footer className="siteFooter">
       <div className="footerInner">
         <div>
-          <strong>Visual DSA</strong>
+          <strong>Patternify Lab</strong>
           <span> · Open learning, built together.</span>
         </div>
         <nav className="footerLinks" aria-label="Footer navigation">

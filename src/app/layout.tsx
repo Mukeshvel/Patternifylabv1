@@ -6,8 +6,8 @@ import "./globals.css";
 
 export const metadata: Metadata = {
   title: {
-    default: "Visual DSA — Learn patterns by seeing them",
-    template: "%s | Visual DSA"
+    default: "Patternify Lab — Learn patterns by seeing them",
+    template: "%s | Patternify Lab"
   },
   description:
     "A free, open-source learning environment for understanding data structures, recognizing problem-solving patterns, and practicing independently."

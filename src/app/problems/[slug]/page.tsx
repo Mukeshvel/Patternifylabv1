@@ -122,7 +122,7 @@ export default async function ProblemPage({ params }: ProblemPageProps) {
           </a>
           <div className="noticePanel">
             <strong>Start by reasoning it out</strong>
-            <p>Visual DSA keeps the prompt short and links to LeetCode for the full problem and submission.</p>
+            <p>Patternify Lab keeps the prompt short and links to LeetCode for the full problem and submission.</p>
           </div>
         </aside>
       </section>

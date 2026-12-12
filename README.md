@@ -1,6 +1,6 @@
-# Visual DSA
+# Patternify Lab
 
-Visual DSA is a free, open-source learning platform for understanding data structures and
+Patternify Lab is a free, open-source learning platform for understanding data structures and
 algorithms, recognizing reusable problem-solving patterns, and practising independently.
 
 The learning journey is:

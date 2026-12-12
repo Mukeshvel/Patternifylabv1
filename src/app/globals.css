@@ -95,15 +95,10 @@ a:focus-visible {
 }
 
 .brandMark {
-  display: grid;
   width: 36px;
   height: 36px;
-  place-items: center;
-  border-radius: 12px;
-  background: var(--green);
-  color: #fff;
-  font-size: 17px;
-  font-weight: 800;
+  flex: none;
+  object-fit: contain;
 }
 
 .brandSub {
