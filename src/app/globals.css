@@ -95,8 +95,8 @@ a:focus-visible {
 }
 
 .brandMark {
-  width: 48px;
-  height: 48px;
+  width: 56px;
+  height: 56px;
   flex: none;
   object-fit: contain;
 }
@@ -1115,8 +1115,8 @@ a:focus-visible {
   }
 
   .brandMark {
-    width: 42px;
-    height: 42px;
+    width: 48px;
+    height: 48px;
   }
 
   .brandSub {
