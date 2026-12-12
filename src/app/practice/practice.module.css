@@ -1,0 +1,165 @@
+.surface {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  min-height: calc(100svh - 140px);
+  background: linear-gradient(155deg, #eaf7f9, #ebf7fb 55%, #e0f3f5);
+  color: #0e2a43;
+}
+
+.content {
+  width: min(1180px, calc(100% - 56px));
+  margin-inline: auto;
+  padding-bottom: 42px;
+}
+
+.hero {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  align-items: center;
+  grid-template-columns: minmax(0, 1fr) clamp(155px, 25vw, 280px);
+  min-height: clamp(184px, 21vw, 244px);
+  padding: 12px clamp(0px, 2vw, 25px);
+}
+
+.hero::before,
+.hero::after {
+  position: absolute;
+  z-index: -1;
+  right: -12%;
+  width: 59%;
+  height: 70%;
+  border-radius: 45% 25% 40% 24%;
+  transform: rotate(-17deg);
+  background: linear-gradient(110deg, transparent 8%, #bceeea, #d0f5ef8c);
+  content: "";
+}
+
+.hero::before { top: -6%; }
+.hero::after { top: 13%; right: -2%; width: 42%; opacity: .62; transform: rotate(-11deg); }
+
+.hero h1 {
+  margin: .08em 0 .25em;
+  color: #092b44;
+  font: 700 clamp(3rem, 6vw, 5rem)/.96 Georgia, serif;
+  letter-spacing: -.06em;
+}
+
+.hero p { margin: 0; font-size: clamp(.92rem, 1.6vw, 1.13rem); line-height: 1.45; }
+
+.hero .eyebrow {
+  color: #087f77;
+  font-size: clamp(.82rem, 1.8vw, 1.28rem);
+  font-weight: 750;
+  letter-spacing: .045em;
+  text-transform: uppercase;
+}
+
+.heroArt {
+  width: 100%;
+  max-width: 268px;
+  height: auto;
+  justify-self: end;
+  pointer-events: none;
+}
+
+.filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 23px;
+}
+
+.filters a {
+  display: inline-flex;
+  min-height: 49px;
+  flex: 1 1 auto;
+  align-items: center;
+  justify-content: center;
+  padding: 8px 13px;
+  border: 1px solid #bedde4;
+  border-radius: 12px;
+  background: #ffffffa1;
+  box-shadow: 0 2px 4px #1452610b;
+  font-size: clamp(.86rem, 1.35vw, 1rem);
+  font-weight: 600;
+  text-align: center;
+}
+
+.filters a:hover { border-color: #61b7ae; background: #e6f9f7; }
+.filters a[aria-current] { border-color: #89cfc3; background: #caf2e9; color: #123c47; font-weight: 750; }
+
+.questions {
+  overflow: hidden;
+  border: 1px solid #bedee5;
+  border-radius: 20px;
+  background: #f5fbfd;
+  box-shadow: 0 6px 14px #1754691c;
+}
+
+.questionBar {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  padding: 14px clamp(15px, 3vw, 32px);
+  gap: 10px;
+  background: linear-gradient(100deg, #daf0f3, #d0ebee);
+  color: #16425c;
+}
+
+.questionBar h2 { margin: 0; color: #10253e; font-size: 1.18rem; font-weight: 750; }
+.questionBar span { white-space: nowrap; }
+
+.questions :global(.questionEntry) { border-top: 1px solid #d0e8ed; }
+
+.questions :global(.questionEntry) > summary {
+  display: grid;
+  grid-template-columns: 16px 2.15rem minmax(0, 1fr) 1.6rem;
+  align-items: center;
+  gap: clamp(6px, 1.65vw, 19px);
+  min-height: 56px;
+  padding: 9px clamp(15px, 3vw, 32px);
+  color: #112940;
+  font-size: clamp(.96rem, 1.7vw, 1.17rem);
+  list-style: none;
+}
+
+.questions :global(.questionEntry) > summary::-webkit-details-marker { display: none; }
+
+.questions :global(.questionEntry) > summary::before {
+  width: 0;
+  height: 0;
+  border-block: 6px solid transparent;
+  border-inline-start: 9px solid #215870;
+  content: "";
+}
+
+.questions :global(.questionEntry) > summary::after {
+  justify-self: end;
+  color: #24455f;
+  font-size: 1.48rem;
+  line-height: 1;
+  content: "→" / "";
+}
+
+.questions :global(.questionEntry)[open] > summary::before { transform: rotate(90deg); }
+.questions :global(.questionEntry)[open] > summary::after { transform: rotate(90deg); }
+.questions :global(.questionEntry) > summary:hover,
+.questions :global(.questionEntry)[open] > summary { background: #e6f5f8; }
+
+.questions :global(.rowNum) { margin: 0; color: #284d67; font-weight: 500; }
+.questions :global(.questionBody) { padding-top: 12px; }
+
+:global(body):has(.surface) :global(.siteHeader) { border-color: #d7eaef; background: #eef9faf5; }
+:global(body):has(.surface) :global(.siteNav) a[aria-current] { color: #123c47; background: #caf2e9; }
+:global(body):has(.surface) :global(.siteFooter) { background: #e5f2f6; }
+
+@media (max-width: 620px) {
+  .content { width: calc(100% - 28px); padding-bottom: 24px; }
+  .hero { min-height: 159px; grid-template-columns: minmax(0, 1fr) clamp(90px, 24vw, 125px); }
+  .hero h1 { font-size: clamp(2.35rem, 8vw, 3rem); }
+  .filters { gap: 7px; margin-bottom: 15px; }
+  .filters a { min-height: 40px; }
+  .questions :global(.questionEntry) > summary { grid-template-columns: 12px 1.55rem minmax(0, 1fr) 1.25rem; }
+}

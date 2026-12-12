@@ -4,7 +4,6 @@ import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useState } from "react";
-import { ProgressHeader } from "@/app/progress/ProgressHeader";
 
 const navigation = [
   { href: "/", label: "Learn" },
@@ -19,8 +18,6 @@ const navigation = [
 export function SiteHeader() {
   const pathname = usePathname();
   const [menuOpen, setMenuOpen] = useState(false);
-
-  if (pathname === "/progress") return <ProgressHeader />;
 
   return (
     <header className="siteHeader">
