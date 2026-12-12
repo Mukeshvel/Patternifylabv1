@@ -41,8 +41,12 @@ function normalize(value: string) {
   return value.toLocaleLowerCase().replace(/[^\p{L}\p{N}]+/gu, " ").trim();
 }
 
-export function LearnSidebar({ stageId, topicId }: { stageId: string; topicId?: string }) {
-  const [expanded, setExpanded] = useState<string | null>(topicId ? stageId : null);
+export function LearnSidebar({ stageId, topicId, expandCurrentStage = false }: {
+  stageId: string;
+  topicId?: string;
+  expandCurrentStage?: boolean;
+}) {
+  const [expanded, setExpanded] = useState<string | null>(topicId || expandCurrentStage ? stageId : null);
   const [searchOpen, setSearchOpen] = useState(false);
   const [query, setQuery] = useState("");
   const searchInput = useRef<HTMLInputElement>(null);

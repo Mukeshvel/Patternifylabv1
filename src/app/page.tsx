@@ -11,7 +11,7 @@ import structureWalkthroughs from "./structure-walkthroughs";
 import prepWalkthroughs from "./prep-walkthroughs";
 import foundationWalkthroughs from "./foundation-walkthroughs";
 import "./studio.css";
-import foundations from "./foundations.module.css";
+import overview from "./stage-overview.module.css";
 
 const palindromeSteps = [
   ["Start with the method", "The method receives the text in s. It will return true or false."],
@@ -81,21 +81,31 @@ export default async function Home({searchParams}: {searchParams: Promise<{stage
   const query = await searchParams;
   const stage = stages.find(s => s.topics.some(t => t.id === query.pattern)) ?? stages.find(s => s.id === query.stage) ?? stages[0];
   const topic = stage.topics.find(t => t.id === query.pattern);
-  const isFoundationsOverview = stage.id === "foundations" && !topic;
+  const isOverview = !topic;
+  const isFoundations = stage.id === "foundations";
   const scene = topic?.scenes.find(id => id === query.scene) ?? topic?.scenes[0];
   const walkthrough = topic && walkthroughs[topic.id];
   const items = topic ? questionsFor(topic.id) : [];
-  return <div className={isFoundationsOverview ? foundations.surface : undefined}>
-    <div className={isFoundationsOverview ? `studio ${foundations.overview}` : "studio"}><aside><p className="studioLabel">Learning path</p><h2>Your roadmap</h2>
-    <LearnSidebar key={`${stage.id}:${Boolean(topic)}`} stageId={stage.id} topicId={topic?.id}/>
+  return <div className={isOverview ? overview.surface : undefined} data-overview-stage={isOverview ? stage.id : undefined}>
+    <div className={isOverview ? `studio ${overview.overview}` : "studio"}><aside><p className="studioLabel">Learning path</p><h2>Your roadmap</h2>
+    <LearnSidebar key={`${stage.id}:${Boolean(topic)}`} stageId={stage.id} topicId={topic?.id}
+      expandCurrentStage={isOverview && stage.id === "prep"}/>
     <a className="ref" href="https://takeuforward.org/prep-hub/strivers-a2z-dsa-sheet">Striver’s A2Z sheet ↗</a>
     <a className="ref" href="https://takeuforward.org/prep-hub/strivers-180-master-dsa-patterns">Striver’s interview patterns ↗</a>
     </aside><div className="studioMain">
     <header>
-      {isFoundationsOverview && <Image className={foundations.heroArt} src="/foundations/hero.webp"
-        alt="" width={384} height={384} sizes="(max-width: 760px) 112px, 270px" preload />}
+      {isOverview && (isFoundations ? <Image className={overview.heroArt} src="/foundations/hero.webp"
+        alt="" width={384} height={384} sizes="(max-width: 760px) 112px, 270px" preload /> :
+        <span className={overview.heroArt} aria-hidden="true" />)}
       <p className="studioLabel">{topic ? <Link href={"/?stage=" + stage.id}>← {stage.title}</Link> : "Stage " + (stages.indexOf(stage) + 1) + " of 4"}</p>
-      <h1>{topic?.title ?? stage.title}</h1>{!topic && <><p>{stage.description}</p><StageProgress stageId={stage.id}/><Link href="/pattern-guide">Compare patterns by problem clue →</Link></>}
+      <h1>{topic?.title ?? stage.title}</h1>
+      {isOverview && <>
+        <p>{stage.description}</p>
+        <div className={overview.stageActions}>
+          <StageProgress stageId={stage.id}/>
+          <Link href="/pattern-guide">Compare patterns by problem clue →</Link>
+        </div>
+      </>}
     </header>
     {topic && scene ? <>
       {topic.scenes.length > 1 && <nav className="sceneTabs" aria-label="Choose animation">{topic.scenes.map(id =>
@@ -106,9 +116,9 @@ export default async function Home({searchParams}: {searchParams: Promise<{stage
         id={topic.id === "two-pointers" ? "valid-palindrome-walkthrough" : "solution-walkthrough"}
         selected={topic.id === "two-pointers" ? query.palindrome : query.solutionStep}/>}
       <div className="topicActions"><StageProgress stageId={stage.id} topic={topic.id}/><Link href={topic.id === "arrays" ? "/pattern-guide#arrays" : "/pattern-guide#pattern-index"}>Compare approaches →</Link></div>
-    </> : <div className="topicGrid">{stage.topics.map((t,i) => <Link className="topicTile" href={"/?pattern=" + t.id} key={t.id}>
+    </> : <div className="topicGrid">{stage.topics.map((t,i) => <Link className="topicTile" href={"/?pattern=" + t.id} key={t.id} data-topic={t.id}>
       <span className="topicIndex">{String(i + 1).padStart(2,"0")}</span><h2>{t.title}</h2><p>{t.scenes.map(sceneName).join(" · ")}</p>
-      {isFoundationsOverview && <span className={foundations.cardArt} data-topic={t.id} aria-hidden="true" />}
+      {isOverview && <span className={overview.cardArt} data-slot={isFoundations ? undefined : i + 1} aria-hidden="true" />}
       <span className="topicFoot">{t.scenes.length} visual {t.scenes.length === 1 ? "lesson" : "lessons"} · {questionsFor(t.id).length} problems <b>→</b></span></Link>)}</div>}
     </div></div></div>;
 }

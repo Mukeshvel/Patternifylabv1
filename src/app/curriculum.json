@@ -59,7 +59,7 @@
   {
     "id": "interview",
     "title": "Core interview patterns",
-    "description": "Recognize the move that makes a scan or search cheaper.",
+    "description": "Recognize the move that makes a scan or search more efficient.",
     "topics": [
       {
         "id": "two-pointers",
