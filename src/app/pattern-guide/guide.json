@@ -193,6 +193,7 @@
   "cases": [
     {
       "id": "arrays",
+      "artTopic": "arrays",
       "title": "Arrays and strings",
       "items": [
         {
@@ -239,6 +240,7 @@
     },
     {
       "id": "graphs",
+      "artTopic": "graphs",
       "title": "Trees and graphs",
       "items": [
         {
@@ -265,6 +267,7 @@
     },
     {
       "id": "choices",
+      "artTopic": "sorting",
       "title": "Streams and choices",
       "items": [
         {

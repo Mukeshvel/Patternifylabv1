@@ -1,22 +1,171 @@
-.patternGuide {max-width: 1000px}
-.guideNav, .guideAnswer ul {display:flex;flex-wrap:wrap;gap:.45rem 1rem;padding:0;list-style:none}
-.guideNav a,.guideAnswer a,.guideEntry a {color:#135e4e;text-decoration:underline;text-underline-offset:.2em}
-.guideNav {padding-bottom:1rem;border-bottom:1px solid #ccd9d5}
-.guideSection {margin-top:2rem;scroll-margin-top:7rem}
-.guideSection h2 {font:normal 2rem Georgia,serif;margin-bottom:.65rem}
-.guideCase {border:1px solid #ccd9d5;border-radius:8px;margin:.5rem 0;background:white}
-.guideCase summary {cursor:pointer;padding:.9rem 1rem;font-weight:650}
-.guideReveal[open] summary {background:#edf5f1}
-.guideAnswer {padding:.2rem 1rem .75rem;max-width:76ch}
-.guideAnswer p {margin:.75rem 0}
-.guideIndexGroup h3 {margin:1.5rem 0 .2rem}
-.guideEntry {display:grid;grid-template-columns:minmax(9rem,1fr) 3fr;gap:.4rem 1rem;padding:.75rem 0;border-bottom:1px solid #ccd9d5}
-.guideEntry dd,.guideEntry p {margin:0}
-.guideEntry p {margin-top:.2rem}
-@media(max-width:600px) {.guideEntry {grid-template-columns:1fr}}
-.guidePrompt {padding:1rem;max-width:76ch}
-.guidePrompt h3 {margin:0;font-size:1.1rem}
-.guidePrompt p {margin:.45rem 0 .85rem}
-.guidePrompt label {display:block;font-size:.9rem;font-weight:650;margin-bottom:.25rem}
-.guidePrompt input {width:min(100%,24rem);padding:.55rem .7rem;border:1px solid #78938a;border-radius:6px;font:inherit}
-.guideReveal {border-top:1px solid #ccd9d5}
+.guideSurface {
+  overflow: clip;
+  background:
+    radial-gradient(ellipse at 100% 0%, #e8e0fb 0%, transparent 37%),
+    radial-gradient(ellipse at 0% 20%, #ece6fb 0%, transparent 42%),
+    linear-gradient(150deg, #f8f6fe, #f3f5ff 50%, #ecf8fb);
+  color: #15284e;
+}
+
+.patternGuide {
+  width: min(1170px, calc(100% - 48px));
+  margin: auto;
+  padding: 12px 0 46px;
+}
+
+.guideHero {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  align-content: center;
+  min-height: 176px;
+  padding: 14px 24px;
+}
+
+.guideHero::before {
+  position: absolute;
+  z-index: -2;
+  right: -10%;
+  top: 18%;
+  width: 53%;
+  height: 98%;
+  border-radius: 79% 20% 50% 20%;
+  background: linear-gradient(130deg, transparent 5%, #cce0fe, #e6d9f9);
+  transform: rotate(-12deg);
+  content: "";
+}
+
+.patternGuide .guideHero h1 {
+  max-width: 70%;
+  margin: 0 0 .5rem;
+  color: #13234c;
+  font: 700 clamp(2.5rem, 5.7vw, 4.5rem)/1 Georgia, serif;
+  letter-spacing: -.05em;
+}
+
+.guideHero p {
+  max-width: min(70%, 64ch);
+  margin: 0;
+  font-size: clamp(.92rem, 1.45vw, 1.06rem);
+}
+
+.guideHeroArt {
+  position: absolute;
+  z-index: -1;
+  inset: 50% 2% auto auto;
+  width: min(30%, 330px);
+  height: auto;
+  transform: translateY(-50%);
+  pointer-events: none;
+}
+
+.guideNav, .guideAnswer ul { display: flex; flex-wrap: wrap; gap: .4rem 1rem; padding: 0; list-style: none; }
+
+.guideNav a, .guideAnswer a, .guideEntry a {
+  color: #15594f;
+  text-decoration: underline;
+  text-underline-offset: .2em;
+}
+
+.guideNav { position: relative; padding: 0 8px .65rem; border-bottom: 1px solid #cad8f5; }
+.guideNav a { padding: .35rem .5rem; font-weight: 700; border-radius: 6px; }
+.guideNav a:hover { background: #e0eaf8; }
+
+.guideSection {
+  --bar: #d9e8ff;
+  --edge: #cddcf5;
+  --card: #f6f9ff;
+  margin-top: 20px;
+  scroll-margin-top: 7rem;
+}
+
+.guideSection:nth-of-type(3n + 2) { --bar: #e7ddfc; --edge: #dfd2f5; --card: #f9f5fe; }
+.guideSection:nth-of-type(3n + 3) { --bar: #ffe3d8; --edge: #efdbd5; --card: #fff8f6; }
+.guideSection#pattern-index { --bar: #ceefeb; --edge: #c1e3e4; --card: #f3fbfc; }
+
+.guideSection h2 {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 48px;
+  margin: 0 0 8px;
+  padding: 4px 19px;
+  border-radius: 100px;
+  background: linear-gradient(115deg, #ffffff72, transparent), var(--bar);
+  color: #142447;
+  font: 700 clamp(1.35rem, 2.65vw, 2rem)/1.05 Georgia, serif;
+}
+
+.guideSectionArt, .guideCaseArt, .guideIndexArt {
+  display: block;
+  aspect-ratio: 1;
+  flex: none;
+}
+
+.guideSectionArt { width: 53px; margin-block: -9px; }
+.guideCaseArt { width: 48px; }
+.guideIndexArt { width: 32px; }
+
+.guideCases {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 255px), 1fr));
+  gap: 12px;
+  align-items: start;
+}
+
+.guideCase, .guideIndexGroup {
+  min-width: 0;
+  border: 1px solid var(--edge);
+  border-radius: 13px;
+  background: var(--card);
+  box-shadow: 0 4px 10px #253d7010;
+}
+
+.guideCase summary { cursor: pointer; padding: .7rem .95rem; font-size: .88rem; font-weight: 700; }
+.guideCase summary:hover, .guideReveal[open] summary { background: color-mix(in srgb, var(--bar), transparent 58%); }
+.guideAnswer { padding: .2rem 1rem .8rem; }
+.guideAnswer p { margin: .65rem 0; font-size: .9rem; }
+
+.guidePrompt { padding: .9rem; }
+.guideChallenge { display: flex; align-items: start; gap: 9px; }
+.guidePrompt h3 { margin: 0; font: 700 1.13rem/1.15 Georgia, serif; }
+.guidePrompt p { margin: .35rem 0 .7rem; font-size: .9rem; line-height: 1.42; }
+.guidePrompt label { display: block; font-size: .82rem; font-weight: 700; margin-bottom: .2rem; }
+.guidePrompt input {
+  width: 100%;
+  padding: .46rem .62rem;
+  border: 1px solid #aab9d2;
+  border-radius: 7px;
+  background: #ffffffa6;
+  color: #15284e;
+  font: inherit;
+  font-size: .9rem;
+}
+.guideReveal { border-top: 1px solid var(--edge); }
+
+.guideIndexGroup { margin-bottom: 10px; padding: 12px 18px; }
+.guideIndexGroup h3 { margin: 0 0 .25rem; }
+.guideEntry {
+  display: grid;
+  grid-template-columns: minmax(9rem, 1fr) minmax(0, 3fr);
+  align-items: center;
+  gap: .4rem 1rem;
+  padding: .65rem 0;
+  border-bottom: 1px solid #d3e5eb;
+}
+
+.guideEntry:last-child { border: 0; }
+.guideEntry dt a { display: inline-flex; align-items: center; gap: 6px; font-weight: 650; }
+.guideEntry dd, .guideEntry p { margin: 0; }
+.guideEntry p { margin-top: .17rem; font-size: .9rem; }
+
+body:has(.guideSurface) .siteHeader { background: #f5f1fcf2; border-color: #e6dff5; }
+body:has(.guideSurface) .siteFooter { background: #edf2fb; }
+
+@media (max-width: 620px) {
+  .patternGuide { width: calc(100% - 28px); padding-bottom: 30px; }
+  .guideHero { min-height: 147px; padding: 12px 0; }
+  .guideHero p { max-width: 71%; font-size: .86rem; }
+  .guideHeroArt { width: 32%; right: 0; }
+  .guideEntry { grid-template-columns: 1fr; gap: .25rem; }
+}

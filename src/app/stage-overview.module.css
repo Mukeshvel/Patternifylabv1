@@ -183,13 +183,8 @@
   aspect-ratio: 1;
   margin: auto;
   transform: translateX(-9%);
-  background: url("/foundations/topic-art.webp") var(--sprite-x, 0%) var(--sprite-y, 0%) / 300% 200% no-repeat;
   pointer-events: none;
 }
-
-[data-topic="linear-search"] .cardArt, [data-topic="sorting"] .cardArt { --sprite-x: 50%; }
-[data-topic="strings"] .cardArt, [data-topic="recursion"] .cardArt { --sprite-x: 100%; }
-[data-topic="hashing"] .cardArt, [data-topic="sorting"] .cardArt, [data-topic="recursion"] .cardArt { --sprite-y: 100%; }
 
 .overview :global(.topicFoot) {
   display: flex;
@@ -327,13 +322,13 @@
   font-size: clamp(2.6rem, 3.85vw, 4.2rem);
 }
 
-.surface:not([data-overview-stage="foundations"]) .heroArt,
 .surface:not([data-overview-stage="foundations"]) .cardArt {
-  background: var(--artwork) var(--sprite-x, 0%) var(--sprite-y, 0%) / 300% 300% no-repeat;
   mask-image: radial-gradient(ellipse closest-side, #000 88%, transparent 115%);
 }
 
 .surface:not([data-overview-stage="foundations"]) .heroArt {
+  background: var(--artwork) left top / 300% 300% no-repeat;
+  mask-image: radial-gradient(ellipse closest-side, #000 88%, transparent 115%);
   top: 50%;
   right: 1%;
   width: min(25vw, calc(var(--hero-height) * 1.19));
@@ -388,11 +383,6 @@
   line-height: 1.35;
   overflow-wrap: anywhere;
 }
-
-.cardArt[data-slot="1"], .cardArt[data-slot="4"], .cardArt[data-slot="7"] { --sprite-x: 50%; }
-.cardArt[data-slot="2"], .cardArt[data-slot="5"], .cardArt[data-slot="8"] { --sprite-x: 100%; }
-.cardArt[data-slot="3"], .cardArt[data-slot="4"], .cardArt[data-slot="5"] { --sprite-y: 50%; }
-.cardArt[data-slot="6"], .cardArt[data-slot="7"], .cardArt[data-slot="8"] { --sprite-y: 100%; }
 
 .overview :global(.topicTile):is([data-topic="two-pointers"], [data-topic="heaps"], [data-topic="subsets"]) {
   --tint: #f2eafd; --line: #e7d8fa; --badge: #dfc8f9;

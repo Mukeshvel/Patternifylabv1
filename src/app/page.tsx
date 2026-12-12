@@ -1,5 +1,6 @@
 import Link from "next/link";
 import Image from "next/image";
+import { TopicArtwork } from "@/components/topic-artwork";
 import { questionsFor, stages } from "@/lib/roadmap";
 import { LessonVisual } from "./LessonVisual";
 import { LearnSidebar } from "./LearnSidebar";
@@ -118,7 +119,7 @@ export default async function Home({searchParams}: {searchParams: Promise<{stage
       <div className="topicActions"><StageProgress stageId={stage.id} topic={topic.id}/><Link href={topic.id === "arrays" ? "/pattern-guide#arrays" : "/pattern-guide#pattern-index"}>Compare approaches →</Link></div>
     </> : <div className="topicGrid">{stage.topics.map((t,i) => <Link className="topicTile" href={"/?pattern=" + t.id} key={t.id} data-topic={t.id}>
       <span className="topicIndex">{String(i + 1).padStart(2,"0")}</span><h2>{t.title}</h2><p>{t.scenes.map(sceneName).join(" · ")}</p>
-      {isOverview && <span className={overview.cardArt} data-slot={isFoundations ? undefined : i + 1} aria-hidden="true" />}
+      {isOverview && <TopicArtwork className={overview.cardArt} topicIds={[t.id]} />}
       <span className="topicFoot">{t.scenes.length} visual {t.scenes.length === 1 ? "lesson" : "lessons"} · {questionsFor(t.id).length} problems <b>→</b></span></Link>)}</div>}
     </div></div></div>;
 }
