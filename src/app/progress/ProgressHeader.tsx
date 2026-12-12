@@ -26,7 +26,7 @@ export function ProgressHeader() {
     <header className={styles.header}>
       <div className={styles.headerInner}>
         <Link href="/" className={styles.brand}>
-          <Image src="/icon.png" className={styles.brandMark} alt="" width={30} height={30} />
+          <Image src="/icon.png" className={styles.brandMark} alt="" width={44} height={44} />
           Patternify Lab — Progress &amp; Library
         </Link>
         <nav className={styles.nav} aria-label="Main navigation">

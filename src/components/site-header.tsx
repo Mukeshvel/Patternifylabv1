@@ -26,7 +26,7 @@ export function SiteHeader() {
     <header className="siteHeader">
       <div className="headerInner">
         <Link className="brand" href="/" aria-label="Patternify Lab home" onClick={() => setMenuOpen(false)}>
-          <Image src="/icon.png" className="brandMark" alt="" width={36} height={36} />
+          <Image src="/icon.png" className="brandMark" alt="" width={48} height={48} />
           <span>
             Patternify Lab
             <span className="brandSub"> · learn by seeing</span>
