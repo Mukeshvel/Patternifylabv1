@@ -177,6 +177,20 @@ a.topicTile:hover {border-color:#176956;box-shadow:0 4px 14px #123e3310;}
 }
 .sceneTabs button {cursor:pointer}
 
+.stepControls.animationSteps, .stepControls.sceneTabs {
+  display: grid;
+  width: fit-content;
+  max-width: 100%;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: start;
+  gap: clamp(4px, 1vw, 9px);
+}
+
+.stepNumbers { display: flex; flex-wrap: wrap; justify-content: center; gap: inherit; }
+.stepNumbers button { min-width: 2rem; }
+.stepControls .stepArrow { min-width: 2.65rem; min-height: 44px; padding-inline: .4rem; font-weight: 750; }
+.stepControls button:disabled { opacity: .5; cursor: default; }
+
 .learnSearch { position: relative; margin-bottom: .6rem; }
 .learnSearchToggle { display:flex; width:100%; min-height:42px; align-items:center; gap:.6rem; padding:.55rem .75rem; border:1px solid #cbd6e5; border-radius:.55rem; background:#fff; color:#314668; font:600 .9rem/1.2 Arial, sans-serif; text-align:left; cursor:pointer; }
 .learnSearchToggle:hover,.learnSearchToggle[aria-expanded="true"] { border-color:#8da8df; background:#f5f7fc; }

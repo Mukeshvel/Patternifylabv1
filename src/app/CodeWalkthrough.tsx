@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { StepControls } from "./StepControls";
 
 export type Walkthrough = {
   title: string;
@@ -49,13 +50,8 @@ export function CodeWalkthrough({ lesson, selected, id }: {
           </span>;
         })}
       </code></pre>
-      <nav className="sceneTabs" aria-label={problem + " code steps"}>
-        {steps.map(([name], i) => <button key={name} type="button"
-          onClick={() => setStep(i)}
-          aria-pressed={i === step} aria-label={`Step ${i + 1}. ${name}`}>
-          {i + 1}
-        </button>)}
-      </nav>
+      <StepControls className="sceneTabs" label={problem + " code steps"}
+        titles={steps.map(([name]) => name)} current={step} onSelect={setStep} />
     </div>
   </section>;
 }

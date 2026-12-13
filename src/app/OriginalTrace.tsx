@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import traces from "./original-traces.json";
+import { StepControls } from "./StepControls";
 
 type Trace = {
   code: string[];
@@ -28,11 +29,8 @@ export default function OriginalTrace({ scene }: { scene: keyof typeof traces })
             <strong>{value}</strong><span>Index {i}</span>
           </li>)}
         </ol>
-        <div className="animationSteps" role="group" aria-label="Trace steps">
-          {trace.steps.map((frame, i) => <button type="button" key={frame.title}
-            aria-label={`Step ${i + 1}, ${frame.title}`} aria-pressed={i === index}
-            onClick={() => setIndex(i)}>{i + 1}</button>)}
-        </div>
+        <StepControls className="animationSteps" label="Trace steps"
+          titles={trace.steps.map((frame) => frame.title)} current={index} onSelect={setIndex} />
       </div>
     </div>
     <section className="lessonDetail">

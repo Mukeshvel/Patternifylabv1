@@ -3,6 +3,7 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 
 import lessonCards from "./lesson-cards.json";
+import { StepControls } from "./StepControls";
 
 type LessonStep = {
   title: string;
@@ -97,17 +98,9 @@ export default function AnimationViewer({ lesson, title, initialStep }: { lesson
               style={{ transform: `scale(${scale}) translate(-${stage.left}px, -${stage.top}px)` }}
             />
           </div>
-          <div className="animationSteps" role="group" aria-label="Animation steps">
-            {content.steps.map((item, index) => {
-              const number = index + 1;
-              return (
-                <button key={number} type="button" aria-label={`Step ${number}, ${item.title}`}
-                  disabled={!playerDocument} aria-pressed={step === number} onClick={() => setStep(number)}>
-                  {number}
-                </button>
-              );
-            })}
-          </div>
+          <StepControls className="animationSteps" label="Animation steps"
+            titles={content.steps.map((item) => item.title)} current={step - 1}
+            disabled={!playerDocument} onSelect={(index) => setStep(index + 1)} />
         </div>
       </div>
       <section className="lessonDetail" aria-labelledby="code-heading">
