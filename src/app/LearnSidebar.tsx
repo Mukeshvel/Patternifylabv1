@@ -124,21 +124,26 @@ export function LearnSidebar({ stageId, topicId, expandCurrentStage = false }: {
 
         return (
           <div key={stage.id} className="learnStage">
-            <button
-              type="button"
-              className="learnStageToggle"
-              data-current={stage.id === stageId}
-              aria-expanded={open}
-              aria-controls={panelId}
-              onClick={() => setExpanded(open ? null : stage.id)}
-            >
-              {stage.title}
-              <span className="learnChevron" aria-hidden="true" />
-            </button>
+            <div className="learnStageRow" data-current={stage.id === stageId}>
+              <Link href={`/?stage=${stage.id}`} className="learnStageLink"
+                aria-current={!topicId && stage.id === stageId ? "page" : undefined}>
+                {stage.title}
+              </Link>
+              <button
+                type="button"
+                className="learnStageToggle"
+                aria-label={`${open ? "Collapse" : "Expand"} ${stage.title} topics`}
+                aria-expanded={open}
+                aria-controls={panelId}
+                onClick={() => setExpanded(open ? null : stage.id)}
+              >
+                <span className="learnChevron" aria-hidden="true" />
+              </button>
+            </div>
             <div id={panelId} className="learnTopics" data-open={open} inert={!open}>
               <ul>
                 <li>
-                  <Link href={`/?stage=${stage.id}`} aria-current={!topicId && stageId === stage.id ? "page" : undefined}>
+                  <Link href={`/?stage=${stage.id}`} data-overview-current={!topicId && stageId === stage.id ? "true" : undefined}>
                     Stage overview
                   </Link>
                 </li>

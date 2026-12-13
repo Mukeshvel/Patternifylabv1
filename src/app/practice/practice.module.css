@@ -152,7 +152,7 @@
 .questions :global(.questionBody) { padding-top: 12px; }
 
 :global(body):has(.surface) :global(.siteHeader) { border-color: #d7eaef; background: #eef9faf5; }
-:global(body):has(.surface) :global(.siteNav) a[aria-current] { color: #123c47; background: #caf2e9; }
+:global(body):has(.surface) :global(.siteNav) a[aria-current] { background: #caf2e9; }
 :global(body):has(.surface) :global(.siteFooter) { background: #e5f2f6; }
 
 @media (max-width: 620px) {

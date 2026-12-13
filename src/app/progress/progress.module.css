@@ -158,7 +158,7 @@
 .card :global(.stageProgress) a { width: fit-content; color: #125399; font-weight: 700; }
 
 :global(body):has(.surface) :global(.siteHeader) { border-color: #e5ecf9; background: #eef4fff5; }
-:global(body):has(.surface) :global(.siteNav) a[aria-current] { color: #0d3158; background: #c1e6fa; }
+:global(body):has(.surface) :global(.siteNav) a[aria-current] { background: #c1e6fa; }
 :global(body):has(.surface) :global(.siteFooter) { background: #e3edfc; }
 
 @media (max-width: 780px) {

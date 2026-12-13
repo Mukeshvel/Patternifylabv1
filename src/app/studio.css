@@ -75,25 +75,47 @@ a.topicTile:hover {border-color:#176956;box-shadow:0 4px 14px #123e3310;}
   overflow: visible;
 }
 
-.learnStageToggle {
+.learnStageRow {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 42px;
+  min-height: 47px;
+  border: 1px solid #dce3f1;
+  border-radius: 10px;
+  background: #ffffff66;
+}
+
+.studio aside .learnStageRow .learnStageLink {
   display: flex;
   align-items: center;
-  justify-content: space-between;
-  gap: .6rem;
-  width: 100%;
   padding: .65rem .85rem;
-  text-align: left;
+  border: 0;
+  border-radius: 9px 0 0 9px;
   background: transparent;
-  border: 1px solid transparent;
-  border-radius: .4rem;
+  color: inherit;
+  font-size: clamp(.84rem, 1.12vw, .98rem);
+  font-weight: 700;
+  line-height: 1.3;
+  white-space: normal;
+}
+
+.learnStageToggle {
+  display: grid;
+  min-height: 44px;
+  place-items: center;
+  border-radius: 0 9px 9px 0;
   cursor: pointer;
 }
 
-.learnStageToggle:hover,
-.learnStageToggle[data-current="true"] {
+.learnStageRow[data-current="true"] {
+  border-color: #c9d4fb;
   color: #153990;
   background: #e4ecff;
 }
+
+.studio aside .learnStageRow .learnStageLink:hover,
+.learnStageToggle:hover { background: #d6e2fb; }
+
+.learnStageRow :is(a, button):focus-visible { outline-offset: -3px; }
 
 .learnChevron {
   width: .45rem;
@@ -131,6 +153,12 @@ a.topicTile:hover {border-color:#176956;box-shadow:0 4px 14px #123e3310;}
   display: block;
   padding-block: .45rem;
   white-space: normal;
+}
+
+.studio aside .learnTopics a[data-overview-current="true"] {
+  border-color: var(--accent);
+  background: #e4ecff;
+  color: #153990;
 }
 
 .studio aside .learnTopics a:focus-visible {

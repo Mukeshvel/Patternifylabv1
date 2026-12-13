@@ -177,10 +177,7 @@
 }
 
 :global(body):has(.surface) :global(.siteHeader) { background: #fcf5f3f5; border-color: #f6e7dd; }
-:global(body):has(.surface) :global(.headerInner) {
-  width: min(1170px, calc(100% - clamp(48px, 10vw, 112px)));
-}
-:global(body):has(.surface) :global(.siteNav) a[aria-current] { background: #ffdfc7; color: #712f13; }
+:global(body):has(.surface) :global(.siteNav) a[aria-current] { background: #ffdfc7; }
 :global(body):has(.surface) :global(.siteFooter) { background: #faeee9; }
 
 @media (max-width: 780px) {
@@ -189,7 +186,6 @@
 }
 
 @media (max-width: 560px) {
-  :global(body):has(.surface) :global(.headerInner) { width: calc(100% - 28px); }
   .content { width: calc(100% - 28px); padding-bottom: 25px; }
   .hero { min-height: 194px; padding-inline: 0; }
   .hero h1 { max-width: 75%; font-size: clamp(2rem, 7.4vw, 2.55rem); }

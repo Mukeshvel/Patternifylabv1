@@ -88,7 +88,7 @@ export default async function Home({searchParams}: {searchParams: Promise<{stage
   const walkthrough = topic && walkthroughs[topic.id];
   const items = topic ? questionsFor(topic.id) : [];
   return <div className={isOverview ? overview.surface : undefined} data-overview-stage={isOverview ? stage.id : undefined}>
-    <div className={isOverview ? `studio ${overview.overview}` : "studio"}><aside><p className="studioLabel">Learning path</p><h2>Your roadmap</h2>
+    <div className={`studio ${overview.roadmapLayout} ${isOverview ? overview.overview : overview.lesson}`} data-stage={stage.id}><aside><p className="studioLabel">Learning path</p><h2>Your roadmap</h2>
     <LearnSidebar key={`${stage.id}:${Boolean(topic)}`} stageId={stage.id} topicId={topic?.id}
       expandCurrentStage={isOverview && stage.id === "prep"}/>
     <a className="ref" href="https://takeuforward.org/prep-hub/strivers-a2z-dsa-sheet">Striver’s A2Z sheet ↗</a>
@@ -98,7 +98,9 @@ export default async function Home({searchParams}: {searchParams: Promise<{stage
       {isOverview && (isFoundations ? <Image className={overview.heroArt} src="/foundations/hero.webp"
         alt="" width={384} height={384} sizes="(max-width: 760px) 112px, 270px" preload /> :
         <span className={overview.heroArt} aria-hidden="true" />)}
-      <p className="studioLabel">{topic ? <Link href={"/?stage=" + stage.id}>← {stage.title}</Link> : "Stage " + (stages.indexOf(stage) + 1) + " of 4"}</p>
+      {topic ? <Link className={overview.backLink} href={"/?stage=" + stage.id}>
+        <span aria-hidden="true">←</span> Back to {stage.title}
+      </Link> : <p className="studioLabel">Stage {stages.indexOf(stage) + 1} of {stages.length}</p>}
       <h1>{topic?.title ?? stage.title}</h1>
       {isOverview && <>
         <p>{stage.description}</p>
