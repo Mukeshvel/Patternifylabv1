@@ -45,6 +45,30 @@
 .lessonAnimation { min-width: 0; }
 .lessonText { display: grid; min-width: 0; gap: .9rem; }
 
+.lessonNavigation {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: .75rem;
+  margin-bottom: 1.6rem;
+}
+
+.lessonNavigation a {
+  display: grid;
+  align-content: center;
+  gap: .15rem;
+  min-height: 64px;
+  padding: .65rem clamp(.65rem, 2vw, 1rem);
+  border: 1px solid #bccdf0;
+  border-radius: 10px;
+  background: #eef3ff;
+  color: #173b9d;
+  line-height: 1.35;
+}
+
+.lessonNavigation a:hover { background: #e0e9ff; border-color: #6d8ad0; }
+.lessonNavigation a > span { font-size: .875rem; }
+.lessonNavigation .nextLesson { grid-column: 2; text-align: right; }
+
 @media (max-width: 860px) {
   .lessonStageLayout { grid-template-columns: minmax(0, 1fr); }
 }

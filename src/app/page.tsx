@@ -78,6 +78,15 @@ const walkthroughs: Partial<Record<string, Walkthrough>> = {
 };
 
 const sceneName = (id: string) => ({ "big-o": "Big O", "kmp": "KMP", "top-k": "Top K" }[id] ?? id.replaceAll("-", " ").replace(/^./, c => c.toUpperCase()));
+const lessonOrder = stages.flatMap(stage => stage.topics.flatMap(topic =>
+  topic.scenes.map(scene => ({
+    topic: topic.id,
+    scene,
+    href: `/?pattern=${topic.id}&scene=${scene}`,
+    title: topic.scenes.length === 1 ? topic.title : sceneName(scene),
+  }))
+));
+
 export default async function Home({searchParams}: {searchParams: Promise<{stage?: string; pattern?: string; scene?: string; lessonStep?: string; palindrome?: string; solutionStep?: string}>}) {
   const query = await searchParams;
   const stage = stages.find(s => s.topics.some(t => t.id === query.pattern)) ?? stages.find(s => s.id === query.stage) ?? stages[0];
@@ -87,6 +96,9 @@ export default async function Home({searchParams}: {searchParams: Promise<{stage
   const scene = topic?.scenes.find(id => id === query.scene) ?? topic?.scenes[0];
   const walkthrough = topic && walkthroughs[topic.id];
   const items = topic ? questionsFor(topic.id) : [];
+  const lessonIndex = lessonOrder.findIndex(lesson => lesson.topic === topic?.id && lesson.scene === scene);
+  const previousLesson = lessonOrder[lessonIndex - 1];
+  const nextLesson = lessonIndex >= 0 ? lessonOrder[lessonIndex + 1] : undefined;
   return <div className={isOverview ? overview.surface : undefined} data-overview-stage={isOverview ? stage.id : undefined}>
     <div className={`studio ${overview.roadmapLayout} ${isOverview ? overview.overview : overview.lesson}`} data-stage={stage.id}><aside><p className="studioLabel">Learning path</p><h2>Your roadmap</h2>
     <LearnSidebar key={`${stage.id}:${Boolean(topic)}`} stageId={stage.id} topicId={topic?.id}
@@ -114,6 +126,16 @@ export default async function Home({searchParams}: {searchParams: Promise<{stage
       {topic.scenes.length > 1 && <nav className="sceneTabs" aria-label="Choose animation">{topic.scenes.map(id =>
         <Link aria-current={scene === id ? "page" : undefined} href={`/?pattern=${topic.id}&scene=${id}`} key={id}>{sceneName(id)}</Link>)}</nav>}
       <LessonVisual scene={scene} title={sceneName(scene)} step={query.lessonStep} />
+      <nav className="lessonNavigation" aria-label="Previous and next lessons">
+        {previousLesson && <Link href={previousLesson.href}>
+          <span><span aria-hidden="true">← </span>Previous lesson</span>
+          <strong>{previousLesson.title}</strong>
+        </Link>}
+        {nextLesson && <Link href={nextLesson.href} className="nextLesson">
+          <span>Next lesson<span aria-hidden="true"> →</span></span>
+          <strong>{nextLesson.title}</strong>
+        </Link>}
+      </nav>
       <section className="studioCard"><div className="studioBar"><h2>Practise this topic</h2><span>{items.length} problems</span></div><Questions items={items}/></section>
       {walkthrough && <CodeWalkthrough key={topic.id} lesson={walkthrough}
         id={topic.id === "two-pointers" ? "valid-palindrome-walkthrough" : "solution-walkthrough"}
