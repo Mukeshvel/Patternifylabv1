@@ -16,13 +16,20 @@ export default function OriginalTrace({ scene }: { scene: keyof typeof traces })
 
   return <section className="animationViewer" aria-label="Worked trace">
     <div className="lessonStageLayout">
-      <section className="lessonDetail">
-        <h2>Step explanation</h2>
-        <div className="lessonNarration" aria-live="polite">
-          <span>Step {index + 1} of {trace.steps.length}</span>
-          <h3>{step.title}</h3><p>{step.explanation}</p>
-        </div>
-      </section>
+      <div className="lessonText">
+        <section className="lessonDetail">
+          <h2>Step explanation</h2>
+          <div className="lessonNarration" aria-live="polite">
+            <span>Step {index + 1} of {trace.steps.length}</span>
+            <h3>{step.title}</h3><p>{step.explanation}</p>
+          </div>
+        </section>
+        <section className="lessonDetail">
+          <h2>Pseudocode</h2>
+          <pre tabIndex={0}><code>{trace.code.map((line, i) =>
+            <span key={i} className={step.lines.includes(i + 1) ? "activeCodeLine" : undefined}>{line}</span>)}</code></pre>
+        </section>
+      </div>
       <div className="lessonAnimation">
         <ol className="traceCells" aria-label="Array values">
           {step.values.map((value, i) => <li key={i} data-active={i === step.active}>
@@ -33,10 +40,5 @@ export default function OriginalTrace({ scene }: { scene: keyof typeof traces })
           titles={trace.steps.map((frame) => frame.title)} current={index} onSelect={setIndex} />
       </div>
     </div>
-    <section className="lessonDetail">
-      <h2>Pseudocode</h2>
-      <pre tabIndex={0}><code>{trace.code.map((line, i) =>
-        <span key={i} className={step.lines.includes(i + 1) ? "activeCodeLine" : undefined}>{line}</span>)}</code></pre>
-    </section>
   </section>;
 }

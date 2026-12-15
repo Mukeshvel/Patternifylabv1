@@ -77,15 +77,25 @@ export default function AnimationViewer({ lesson, title, initialStep }: { lesson
   return (
     <section className="animationViewer" aria-label={title + " animation"}>
       <div className="lessonStageLayout">
-        <section className="lessonDetail" aria-labelledby="step-heading">
-          <h2 id="step-heading">Step explanation</h2>
-          <div className="lessonNarration" aria-live="polite">
-            <span>Step {step} of {content.steps.length}</span>
-            <h3>{current.title}</h3>
-            {current.body.map((paragraph, index) => <p key={index}>{paragraph}</p>)}
-            {current.noteText && <p className="lessonNote"><strong>{current.noteTitle}</strong> {current.noteText}</p>}
-          </div>
-        </section>
+        <div className="lessonText">
+          <section className="lessonDetail" aria-labelledby="step-heading">
+            <h2 id="step-heading">Step explanation</h2>
+            <div className="lessonNarration" aria-live="polite">
+              <span>Step {step} of {content.steps.length}</span>
+              <h3>{current.title}</h3>
+              {current.body.map((paragraph, index) => <p key={index}>{paragraph}</p>)}
+              {current.noteText && <p className="lessonNote"><strong>{current.noteTitle}</strong> {current.noteText}</p>}
+            </div>
+          </section>
+          <section className="lessonDetail" aria-labelledby="code-heading">
+            <h2 id="code-heading">Pseudocode</h2>
+            <pre tabIndex={0}><code>{content.code.map((line, index) => (
+              <span className={current.lines.includes(index + 1) ? "activeCodeLine" : undefined} key={index}>
+                {line || "\u00A0"}
+              </span>
+            ))}</code></pre>
+          </section>
+        </div>
         <div className="lessonAnimation">
           <div className="animationViewport" data-pattern={lesson} ref={viewport}>
             <iframe
@@ -103,14 +113,6 @@ export default function AnimationViewer({ lesson, title, initialStep }: { lesson
             disabled={!playerDocument} onSelect={(index) => setStep(index + 1)} />
         </div>
       </div>
-      <section className="lessonDetail" aria-labelledby="code-heading">
-        <h2 id="code-heading">Pseudocode</h2>
-        <pre tabIndex={0}><code>{content.code.map((line, index) => (
-          <span className={current.lines.includes(index + 1) ? "activeCodeLine" : undefined} key={index}>
-            {line || "\u00A0"}
-          </span>
-        ))}</code></pre>
-      </section>
     </section>
   );
 }
