@@ -1,13 +1,13 @@
 .surface {
   background:
-    radial-gradient(ellipse at 94% 10%, #e9e3fc 0%, transparent 28%),
-    radial-gradient(ellipse at 10% 30%, #f0eef7 0%, transparent 43%),
-    linear-gradient(135deg, #faf9fc, #fcfcfe 54%, #f4f5fc);
-  color: #102347;
+    radial-gradient(ellipse at 94% 10%, light-dark(#e9e3fc, #221f2a) 0%, transparent 28%),
+    radial-gradient(ellipse at 10% 30%, light-dark(#f0eef7, #1e2824) 0%, transparent 43%),
+    linear-gradient(135deg, light-dark(#faf9fc, #1b2420), light-dark(#fcfcfe, #1a231f) 54%, light-dark(#f4f5fc, #1c2621));
+  color: light-dark(#102347, #cbd8f0);
 }
 
 .roadmapLayout:global(.studio) {
-  --accent: #173fff;
+  --accent: light-dark(#173fff, #8c9adf);
   max-width: 1660px;
   gap: clamp(22px, 3.3vw, 56px);
   grid-template-columns: clamp(194px, 15vw, 255px) minmax(0, 1fr);
@@ -35,20 +35,20 @@
   align-items: center;
   gap: 9px;
   padding: 7px 13px;
-  border: 1px solid #c8d6f6;
+  border: 1px solid light-dark(#c8d6f6, #293a60);
   border-radius: 9px;
-  background: #eef3ff;
-  color: #173b9d;
+  background: light-dark(#eef3ff, #1c1f26);
+  color: light-dark(#173b9d, #acbce8);
   font-size: clamp(1rem, 1.35vw, 1.18rem);
   font-weight: 800;
   line-height: 1.25;
 }
 
-.roadmapLayout .backLink:hover { background: #e0e9ff; text-decoration: underline; }
+.roadmapLayout .backLink:hover { background: light-dark(#e0e9ff, #192030); text-decoration: underline; }
 .backLink span { font-size: 1.25em; }
-.overview :global(.learnSearchToggle) { gap: .45rem; border-radius: 10px; color: #13284c; white-space: nowrap; }
+.overview :global(.learnSearchToggle) { gap: .45rem; border-radius: 10px; color: light-dark(#13284c, #c8d7ef); white-space: nowrap; }
 .overview :global(.learnSearchToggle) svg { flex: none; }
-.overview :global(.ref) { color: #263d61; }
+.overview :global(.ref) { color: light-dark(#263d61, #bbceec); }
 
 .overview :global(.studioMain) > header {
   position: relative;
@@ -65,7 +65,7 @@
   inset: 0 auto auto 12px;
   width: 80%;
   height: 2px;
-  background: linear-gradient(90deg, #aabaff, #2448ff 64%);
+  background: linear-gradient(90deg, light-dark(#aabaff, #222741), #2448ff 64%);
   content: "";
 }
 
@@ -78,7 +78,7 @@
   height: 100%;
   transform: skewY(-22deg);
   border-radius: 100px;
-  background: linear-gradient(135deg, #e7e2fb3b, #e8e1fdad 60%, #d9eaff66);
+  background: linear-gradient(135deg, light-dark(#e7e2fb3b, #22202b3b), light-dark(#e8e1fdad, #1f1931ad) 60%, light-dark(#d9eaff66, #1a253266));
   content: "";
 }
 
@@ -95,7 +95,7 @@
 
 .overview h1 {
   margin: .4rem 0 .5rem;
-  color: #0b2047;
+  color: light-dark(#0b2047, #ccd9f1);
   font: 700 clamp(3.2rem, 4.2vw, 4.5rem)/.98 Georgia, serif;
   letter-spacing: -.042em;
 }
@@ -119,10 +119,10 @@
   overflow: hidden;
   border: 0;
   border-radius: 100px;
-  background: #bbc2d3;
+  background: light-dark(#bbc2d3, #2f3440);
 }
 
-.overview :global(.stageProgress) progress::-webkit-progress-bar { background: #bbc2d3; border-radius: 100px; }
+.overview :global(.stageProgress) progress::-webkit-progress-bar { background: light-dark(#bbc2d3, #2f3440); border-radius: 100px; }
 .overview :global(.stageProgress) progress::-webkit-progress-value { background: #3357e8; border-radius: 100px; }
 .overview :global(.stageProgress) progress::-moz-progress-bar { background: #3357e8; border-radius: 100px; }
 
@@ -134,9 +134,9 @@
 }
 
 .overview :global(.topicTile) {
-  --tint: #e8effe;
-  --line: #ccddfa;
-  --badge: #d4e6fb;
+  --tint: light-dark(#e8effe, #1e2128);
+  --line: light-dark(#ccddfa, #293d5f);
+  --badge: light-dark(#d4e6fb, #1b2735);
   position: relative;
   display: grid;
   grid-template-columns: minmax(0, 1.04fr) minmax(0, .96fr);
@@ -146,21 +146,21 @@
   overflow: hidden;
   border: 1px solid var(--line);
   border-radius: 17px;
-  background: linear-gradient(135deg, #fff9, transparent 65%), var(--tint);
-  box-shadow: 0 2px 2px #1b31551a, 0 9px 22px #23355d10;
+  background: linear-gradient(135deg, light-dark(#fff9, #30413999), transparent 65%), var(--tint);
+  box-shadow: 0 2px 2px light-dark(#1b31551a, rgb(0 0 0 / 0.16)), 0 9px 22px light-dark(#23355d10, rgb(0 0 0 / 0.10));
   transition: border-color 150ms ease, box-shadow 150ms ease;
 }
 
 .overview :global(.topicTile):hover {
-  border-color: #7e9bea;
-  box-shadow: 0 2px 4px #1b315522, 0 10px 23px #23355d25;
+  border-color: light-dark(#7e9bea, #324374);
+  box-shadow: 0 2px 4px light-dark(#1b315522, rgb(0 0 0 / 0.21)), 0 10px 23px light-dark(#23355d25, rgb(0 0 0 / 0.23));
 }
 
-.overview :global(.topicTile)[data-topic="linear-search"] { --tint: #e6f7f4; --line: #bcebe1; --badge: #ceefe7; }
-.overview :global(.topicTile)[data-topic="strings"] { --tint: #f0e8fc; --line: #e1ccfa; --badge: #e8d8fa; }
-.overview :global(.topicTile)[data-topic="hashing"] { --tint: #fcf1e4; --line: #f4dcbf; --badge: #fbedcf; }
-.overview :global(.topicTile)[data-topic="sorting"] { --tint: #e9effe; --line: #cce0fc; --badge: #d4e7fc; }
-.overview :global(.topicTile)[data-topic="recursion"] { --tint: #fbe4fa; --line: #f2c6ef; --badge: #f8caf9; }
+.overview :global(.topicTile)[data-topic="linear-search"] { --tint: light-dark(#e6f7f4, #202b29); --line: light-dark(#bcebe1, #2c6659); --badge: light-dark(#ceefe7, #1e3b34); }
+.overview :global(.topicTile)[data-topic="strings"] { --tint: light-dark(#f0e8fc, #221e29); --line: light-dark(#e1ccfa, #41295f); --badge: light-dark(#e8d8fa, #271b34); }
+.overview :global(.topicTile)[data-topic="hashing"] { --tint: light-dark(#fcf1e4, #2a251f); --line: light-dark(#f4dcbf, #63492a); --badge: light-dark(#fbedcf, #372e1c); }
+.overview :global(.topicTile)[data-topic="sorting"] { --tint: light-dark(#e9effe, #1e2028); --line: light-dark(#cce0fc, #283f5e); --badge: light-dark(#d4e7fc, #1b2735); }
+.overview :global(.topicTile)[data-topic="recursion"] { --tint: light-dark(#fbe4fa, #2a1f2a); --line: light-dark(#f2c6ef, #622a5e); --badge: light-dark(#f8caf9, #381d39); }
 
 .overview :global(.topicIndex),
 .overview :global(.topicTile) h2,
@@ -175,14 +175,14 @@
   padding: 3px 10px;
   border-radius: 7px;
   background-color: var(--badge);
-  color: #102347;
+  color: light-dark(#102347, #cbd8f0);
   font: 700 .78rem/1.15 Arial, sans-serif;
 }
 
 .overview :global(.topicTile) h2 {
   margin-top: .45rem;
   margin-bottom: .35rem;
-  color: #0b2047;
+  color: light-dark(#0b2047, #ccd9f1);
   font: 700 clamp(1.25rem, 1.65vw, 1.65rem)/1.03 Georgia, serif;
   letter-spacing: -.035em;
 }
@@ -190,7 +190,7 @@
 .overview :global(.topicTile) p {
   margin-top: .2rem;
   margin-bottom: .75rem;
-  color: #293e61;
+  color: light-dark(#293e61, #bacdec);
   font-size: .89rem;
   line-height: 1.35;
 }
@@ -216,8 +216,8 @@
   margin: 0;
   padding: 8px clamp(12px, 1.5vw, 26px);
   border: 0;
-  background: #ffffff63;
-  color: #102347;
+  background: light-dark(#ffffff63, #30413963);
+  color: light-dark(#102347, #cbd8f0);
   font-size: .83rem;
 }
 
@@ -259,20 +259,20 @@
 }
 
 .surface[data-overview-stage="interview"] {
-  --backdrop: #f8f4ff;
-  --wash: #f2e2fd;
-  --hero-sweep: #e7d4fb;
-  --hero-line: #a35cdb;
+  --backdrop: light-dark(#f8f4ff, #1f1b25);
+  --wash: light-dark(#f2e2fd, #271930);
+  --hero-sweep: light-dark(#e7d4fb, #281b35);
+  --hero-line: light-dark(#a35cdb, #a47ac6);
   --artwork: url("/roadmap/interview.webp");
   --hero-height: 235px;
   --tile-height: 206px;
 }
 
 .surface[data-overview-stage="structures"] {
-  --backdrop: #f3f6fd;
-  --wash: #e2f5fb;
-  --hero-sweep: #c4f0ee;
-  --hero-line: linear-gradient(90deg, #45eee9, #12c7bd);
+  --backdrop: light-dark(#f3f6fd, #1c2621);
+  --wash: light-dark(#e2f5fb, #20282b);
+  --hero-sweep: light-dark(#c4f0ee, #203e3c);
+  --hero-line: linear-gradient(90deg, light-dark(#45eee9, #79c6c3), light-dark(#12c7bd, #67beb9));
   --line-height: 7px;
   --artwork: url("/roadmap/structures.webp");
   --hero-height: 204px;
@@ -280,10 +280,10 @@
 }
 
 .surface[data-overview-stage="prep"] {
-  --backdrop: #f6f3ff;
-  --wash: #ebe6fb;
-  --hero-sweep: #dcd2fa;
-  --hero-line: linear-gradient(90deg, #8985ff, #8552ff);
+  --backdrop: light-dark(#f6f3ff, #1e1b25);
+  --wash: light-dark(#ebe6fb, #211f2a);
+  --hero-sweep: light-dark(#dcd2fa, #231c36);
+  --hero-line: linear-gradient(90deg, light-dark(#8985ff, #312f6d), light-dark(#8552ff, #483479));
   --artwork: url("/roadmap/prep.webp");
   --hero-height: 188px;
   --tile-height: 181px;
@@ -293,8 +293,8 @@
   min-height: calc(100svh - 130px);
   background:
     radial-gradient(ellipse at 97% 17%, var(--wash), transparent 48%),
-    linear-gradient(145deg, #fbfaff, var(--backdrop) 70%, #f3f4fc);
-  color: #101c42;
+    linear-gradient(145deg, light-dark(#fbfaff, #1a231f), var(--backdrop) 70%, light-dark(#f3f4fc, #1c2622));
+  color: light-dark(#101c42, #ccd5f1);
 }
 
 .surface:not([data-overview-stage="foundations"]) .overview aside { margin-top: 0; }
@@ -366,12 +366,12 @@
   min-height: var(--tile-height);
   padding-top: 12px;
   border-radius: 20px;
-  box-shadow: 0 4px 6px #4f457f15, 0 8px 18px #574a7420;
+  box-shadow: 0 4px 6px light-dark(#4f457f15, rgb(0 0 0 / 0.13)), 0 8px 18px light-dark(#574a7420, rgb(0 0 0 / 0.20));
 }
 
 .surface:not([data-overview-stage="foundations"]) .overview :global(.topicTile):hover {
-  border-color: #8d87dc;
-  box-shadow: 0 5px 14px #4f457f38;
+  border-color: light-dark(#8d87dc, #373275);
+  box-shadow: 0 5px 14px light-dark(#4f457f38, rgb(0 0 0 / 0.35));
 }
 
 .surface:not([data-overview-stage="foundations"]) .overview :global(.topicFoot) {
@@ -393,27 +393,27 @@
 }
 
 .overview :global(.topicTile):is([data-topic="two-pointers"], [data-topic="heaps"], [data-topic="subsets"]) {
-  --tint: #f2eafd; --line: #e7d8fa; --badge: #dfc8f9;
+  --tint: light-dark(#f2eafd, #221e28); --line: light-dark(#e7d8fa, #3f275c); --badge: light-dark(#dfc8f9, #2b1e3a);
 }
 
 .overview :global(.topicTile):is([data-topic="sliding-window"], [data-topic="lists"], [data-topic="trees"]) {
-  --tint: #e7f4fd; --line: #cce4fc; --badge: #b5e8fb;
+  --tint: light-dark(#e7f4fd, #1e2429); --line: light-dark(#cce4fc, #28435e); --badge: light-dark(#b5e8fb, #20373f);
 }
 
 .overview :global(.topicTile):is([data-topic="prefix-sums"], [data-topic="cyclic-sort"], [data-topic="tries"], [data-topic="shortest-paths"]) {
-  --tint: #faecfa; --line: #f4dcf2; --badge: #fac8ef;
+  --tint: light-dark(#faecfa, #281e28); --line: light-dark(#f4dcf2, #4f354d); --badge: light-dark(#fac8ef, #391e33);
 }
-.overview :global(.topicTile)[data-topic="prefix-sums"] { --badge: #ffd4d9; }
+.overview :global(.topicTile)[data-topic="prefix-sums"] { --badge: light-dark(#ffd4d9, #341b1e); }
 
 .overview :global(.topicTile):is([data-topic="merge-intervals"], [data-topic="fast-slow-pointers"], [data-topic="two-heaps"], [data-topic="union-find"], [data-topic="greedy"]) {
-  --tint: #e8f8f7; --line: #d1efed; --badge: #b8f2e5;
+  --tint: light-dark(#e8f8f7, #1f2a29); --line: light-dark(#d1efed, #375250); --badge: light-dark(#b8f2e5, #21413a);
 }
 
 .overview :global(.topicTile):is([data-topic="maximum-subarray"], [data-topic="monotonic-stack"], [data-topic="dependencies"]) {
-  --tint: #fdf3e5; --line: #f8e4c9; --badge: #ffe0aa;
+  --tint: light-dark(#fdf3e5, #29251f); --line: light-dark(#f8e4c9, #604829); --badge: light-dark(#ffe0aa, #413622);
 }
 
-.overview :global(.topicTile)[data-topic="stacks"] { --tint: #efedfe; --line: #e4dbfa; --badge: #e5baf8; }
+.overview :global(.topicTile)[data-topic="stacks"] { --tint: light-dark(#efedfe, #1e1d27); --line: light-dark(#e4dbfa, #36275b); --badge: light-dark(#e5baf8, #35203e); }
 
 @media (min-width: 1131px) {
   .surface:not([data-overview-stage="foundations"]) .overview :global(.topicTile) h2 { margin-right: -.7rem; }
@@ -430,8 +430,8 @@
   }
 }
 
-:global(body):has(.surface:not([data-overview-stage="foundations"])) :global(.siteHeader) { background: #f6f5fcf5; }
-:global(body):has(.surface:not([data-overview-stage="foundations"])) :global(.siteFooter) { background: #eff0fc; }
+:global(body):has(.surface:not([data-overview-stage="foundations"])) :global(.siteHeader) { background: light-dark(#f6f5fcf5, #304139f5); }
+:global(body):has(.surface:not([data-overview-stage="foundations"])) :global(.siteFooter) { background: light-dark(#eff0fc, #1d1e27); }
 
 @media (max-width: 760px) {
   .roadmapLayout:global(.studio)[data-stage] { padding: 16px; }

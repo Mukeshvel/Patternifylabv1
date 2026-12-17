@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { ThemeControls } from "@/components/theme-controls";
 
 export function SiteFooter() {
   return (
@@ -12,6 +13,7 @@ export function SiteFooter() {
           <Link href="/">Learning roadmap</Link>
           <Link href="/about">Contribute</Link>
         </nav>
+        <ThemeControls />
       </div>
     </footer>
   );

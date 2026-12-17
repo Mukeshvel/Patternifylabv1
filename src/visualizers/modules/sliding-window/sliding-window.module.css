@@ -1,15 +1,15 @@
 .lesson {
   overflow: hidden;
-  border: 1px solid #dce4df;
+  border: 1px solid light-dark(#dce4df, #375246);
   border-radius: 22px;
-  background: #fff;
-  color: #182521;
-  box-shadow: 0 12px 34px rgba(31, 57, 46, 0.045);
+  background: light-dark(#fff, #19221e);
+  color: light-dark(#182521, #dee7e5);
+  box-shadow: 0 12px 34px light-dark(rgba(31, 57, 46, 0.045), rgb(0 0 0 / 0.07));
 }
 
 .lessonHeader {
   padding: 27px 30px 21px;
-  background: linear-gradient(112deg, #f0f6f1, #fbfcfa 70%);
+  background: linear-gradient(112deg, light-dark(#f0f6f1, #1e2824), light-dark(#fbfcfa, #1b2420) 70%);
 }
 
 .lessonHeader h2 {
@@ -24,14 +24,14 @@
 .lessonHeader p {
   max-width: 760px;
   margin: 0;
-  color: #5d7066;
+  color: light-dark(#5d7066, #bbcec4);
   font-size: 13px;
   line-height: 1.7;
 }
 
 .kicker {
   display: block;
-  color: #1d6650;
+  color: light-dark(#1d6650, #bcecde);
   font-size: 9px;
   font-weight: 850;
   letter-spacing: 0.12em;
@@ -43,9 +43,9 @@
   display: flex;
   overflow-x: auto;
   padding: 0 20px;
-  border-top: 1px solid #e6ebe7;
-  border-bottom: 1px solid #e6ebe7;
-  background: #fff;
+  border-top: 1px solid light-dark(#e6ebe7, #354f44);
+  border-bottom: 1px solid light-dark(#e6ebe7, #354f44);
+  background: light-dark(#fff, #19221e);
   scrollbar-width: thin;
 }
 
@@ -60,7 +60,7 @@
   border: 0;
   border-bottom: 3px solid transparent;
   background: transparent;
-  color: #6a7972;
+  color: light-dark(#6a7972, #b6cac1);
   cursor: pointer;
   font: inherit;
   font-size: 11px;
@@ -70,17 +70,17 @@
 
 .stageButton:hover,
 .stageActive {
-  color: #164f3e;
+  color: light-dark(#164f3e, #c6efe3);
 }
 
 .stageActive {
-  border-bottom-color: #1d6650;
-  background: #f8fbf8;
+  border-bottom-color: light-dark(#1d6650, #55b699);
+  background: light-dark(#f8fbf8, #1b2521);
 }
 
 .stageButton span,
 .stageActive span {
-  color: #9aa79f;
+  color: light-dark(#9aa79f, #9fbaa9);
   font-size: 9px;
   font-variant-numeric: tabular-nums;
 }
@@ -90,7 +90,7 @@
   padding: 23px 30px 24px;
   grid-template-columns: minmax(220px, 0.9fr) minmax(280px, 1.1fr);
   gap: 24px;
-  border-bottom: 1px solid #e9eeeb;
+  border-bottom: 1px solid light-dark(#e9eeeb, #344e43);
 }
 
 .stageIntro h3 {
@@ -101,7 +101,7 @@
 
 .stageIntro p {
   margin: 0;
-  color: #65756d;
+  color: light-dark(#65756d, #b8ccc2);
   font-size: 12px;
   line-height: 1.7;
 }
@@ -118,7 +118,7 @@
 .stageIntro li {
   position: relative;
   padding-left: 15px;
-  color: #52635b;
+  color: light-dark(#52635b, #c1d2ca);
   font-size: 11px;
   line-height: 1.55;
 }
@@ -140,16 +140,16 @@
   align-items: start;
   grid-template-columns: minmax(0, 1.45fr) minmax(245px, 0.72fr);
   gap: 17px;
-  background: #fafbf9;
+  background: light-dark(#fafbf9, #1b2420);
 }
 
 .visualPanel,
 .explanationPanel,
 .challengePanel,
 .nextProblemNote {
-  border: 1px solid #e0e7e2;
+  border: 1px solid light-dark(#e0e7e2, #365145);
   border-radius: 16px;
-  background: #fff;
+  background: light-dark(#fff, #19221e);
 }
 
 .visualPanel {
@@ -175,8 +175,8 @@
   display: inline-flex;
   padding: 5px 8px;
   border-radius: 999px;
-  background: #f0f4f1;
-  color: #5d6d65;
+  background: light-dark(#f0f4f1, #1e2924);
+  color: light-dark(#5d6d65, #bccfc5);
   font-size: 9px;
   font-weight: 750;
   white-space: nowrap;
@@ -192,14 +192,14 @@
 .inputRow label,
 .speedControl {
   display: grid;
-  color: #53645b;
+  color: light-dark(#53645b, #c1d2c9);
   font-size: 10px;
   font-weight: 750;
   gap: 5px;
 }
 
 .inputRow label span {
-  color: #87938d;
+  color: light-dark(#87938d, #a9c0b4);
   font-weight: 500;
 }
 
@@ -209,10 +209,10 @@
   width: 100%;
   min-height: 37px;
   padding: 7px 10px;
-  border: 1px solid #d7dfd9;
+  border: 1px solid light-dark(#d7dfd9, #385448);
   border-radius: 8px;
-  background: #fff;
-  color: #263831;
+  background: light-dark(#fff, #19221e);
+  color: light-dark(#263831, #d6e2dd);
   font: inherit;
   font-size: 12px;
 }
@@ -221,12 +221,12 @@
 .speedControl select:focus-visible,
 .answerRow input:focus-visible,
 .rangeControl input:focus-visible {
-  outline: 3px solid #d9aa4d;
+  outline: 3px solid light-dark(#d9aa4d, #c4aa76);
   outline-offset: 2px;
 }
 
 .inputRow input[aria-invalid="true"] {
-  border-color: #b44d3f;
+  border-color: light-dark(#b44d3f, #c0766c);
 }
 
 .kInput input {
@@ -237,7 +237,7 @@
   overflow-x: auto;
   padding: 2px 16px 0;
   scrollbar-width: thin;
-  scrollbar-color: #c8d5cc transparent;
+  scrollbar-color: light-dark(#c8d5cc, #3b5944) transparent;
 }
 
 .board {
@@ -249,9 +249,9 @@
 }
 
 .rangeBoundary {
-  fill: #e9f2ec;
+  fill: light-dark(#e9f2ec, #202b26);
   fill-opacity: 0.55;
-  stroke: #24765c;
+  stroke: light-dark(#24765c, #5ab89a);
   stroke-dasharray: 5 3;
   stroke-width: 2.5;
   transition: x 260ms ease, width 180ms ease;
@@ -280,7 +280,7 @@
 }
 
 .whiteBlockText {
-  fill: #39433d;
+  fill: light-dark(#39433d, #cfdcd7);
 }
 
 .indexLabel {
@@ -308,7 +308,7 @@
 
 .outgoingArrow {
   fill: none;
-  stroke: #a67426;
+  stroke: light-dark(#a67426, #bd9a64);
   stroke-linecap: round;
   stroke-linejoin: round;
   stroke-width: 1.5;
@@ -316,7 +316,7 @@
 
 .incomingArrow {
   fill: none;
-  stroke: #1d6650;
+  stroke: light-dark(#1d6650, #55b699);
   stroke-linecap: round;
   stroke-linejoin: round;
   stroke-width: 1.5;
@@ -329,14 +329,14 @@
   justify-content: space-between;
   gap: 10px;
   border-radius: 9px;
-  background: #f4f7f4;
-  color: #64746c;
+  background: light-dark(#f4f7f4, #1d2722);
+  color: light-dark(#64746c, #b9ccc2);
   font-size: 10px;
 }
 
 .countStrip strong {
   margin-left: 4px;
-  color: #1d6650;
+  color: light-dark(#1d6650, #bcecde);
   font-size: 14px;
   font-variant-numeric: tabular-nums;
   animation: counter-change 220ms ease-out;
@@ -349,13 +349,13 @@
 
 .groupOnlyNote {
   margin: 6px 19px 9px;
-  color: #75827b;
+  color: light-dark(#75827b, #b1c7bb);
   font-size: 10px;
 }
 
 .controls {
   padding: 12px 19px 14px;
-  border-top: 1px solid #edf0ed;
+  border-top: 1px solid light-dark(#edf0ed, #334d42);
 }
 
 .rangeControl {
@@ -368,13 +368,13 @@
   align-items: center;
   justify-content: space-between;
   gap: 10px;
-  color: #62736a;
+  color: light-dark(#62736a, #b9cdc2);
   font-size: 9px;
   font-weight: 700;
 }
 
 .rangeHeading output {
-  color: #1d6650;
+  color: light-dark(#1d6650, #bcecde);
   font-variant-numeric: tabular-nums;
 }
 
@@ -383,7 +383,7 @@
   width: 100%;
   height: 20px;
   margin: 0;
-  accent-color: #1d6650;
+  accent-color: light-dark(#1d6650, #bcecde);
   cursor: pointer;
 }
 
@@ -405,10 +405,10 @@
 .hintButton {
   min-height: 32px;
   padding: 6px 10px;
-  border: 1px solid #d7dfd9;
+  border: 1px solid light-dark(#d7dfd9, #385448);
   border-radius: 8px;
-  background: #fff;
-  color: #43564c;
+  background: light-dark(#fff, #19221e);
+  color: light-dark(#43564c, #c8d7cf);
   cursor: pointer;
   font: inherit;
   font-size: 10px;
@@ -419,8 +419,8 @@
 .stepButtons button:hover:not(:disabled),
 .hintButton:hover,
 .submitButton:hover {
-  border-color: #aabfb0;
-  background: #f5f8f5;
+  border-color: light-dark(#aabfb0, #42634b);
+  background: light-dark(#f5f8f5, #1c2622);
 }
 
 .stepButtons button:disabled {
@@ -430,14 +430,14 @@
 
 .stepButtons .playButton,
 .submitButton {
-  border-color: #1d6650;
+  border-color: light-dark(#1d6650, #55b699);
   background: #1d6650;
   color: #fff;
 }
 
 .stepButtons .playButton:hover,
 .submitButton:hover {
-  border-color: #164f3e;
+  border-color: light-dark(#164f3e, #4fb496);
   background: #164f3e;
 }
 
@@ -458,7 +458,7 @@
   padding: 12px 19px 15px;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 8px;
-  border-top: 1px solid #edf0ed;
+  border-top: 1px solid light-dark(#edf0ed, #334d42);
 }
 
 .stateItem,
@@ -468,7 +468,7 @@
 
 .stateItem dt,
 .operationRow dt {
-  color: #849188;
+  color: light-dark(#849188, #aac1b1);
   font-size: 8px;
   font-weight: 700;
   letter-spacing: 0.04em;
@@ -478,7 +478,7 @@
 .stateItem dd,
 .operationRow dd {
   margin: 2px 0 0;
-  color: #2c4036;
+  color: light-dark(#2c4036, #d3dfd9);
   font-size: 12px;
   font-weight: 750;
   font-variant-numeric: tabular-nums;
@@ -487,7 +487,7 @@
 .operationRow {
   grid-column: 1 / -1;
   padding-top: 7px;
-  border-top: 1px solid #edf0ed;
+  border-top: 1px solid light-dark(#edf0ed, #334d42);
 }
 
 .operationRow dd {
@@ -507,7 +507,7 @@
 
 .explanationPanel p {
   margin: 7px 0 0;
-  color: #52635b;
+  color: light-dark(#52635b, #c1d2ca);
   font-size: 12px;
   line-height: 1.75;
 }
@@ -515,8 +515,8 @@
 .explanationPanel .complexityNote {
   margin-top: 12px;
   padding-top: 11px;
-  border-top: 1px solid #e8eeea;
-  color: #78857d;
+  border-top: 1px solid light-dark(#e8eeea, #344e43);
+  color: light-dark(#78857d, #b0c6b8);
   font-size: 10px;
 }
 
@@ -524,8 +524,8 @@
   margin: 10px 19px 15px;
   padding: 9px 11px;
   border-radius: 8px;
-  background: #fff2ef;
-  color: #8e3d33;
+  background: light-dark(#fff2ef, #261e1c);
+  color: light-dark(#8e3d33, #e6afa8);
   font-size: 11px;
 }
 
@@ -548,8 +548,8 @@
 .progressText {
   padding: 4px 7px;
   border-radius: 999px;
-  background: #f0f4f1;
-  color: #5e7167;
+  background: light-dark(#f0f4f1, #1e2924);
+  color: light-dark(#5e7167, #bbcec4);
   font-size: 8px;
   font-weight: 750;
   white-space: nowrap;
@@ -557,7 +557,7 @@
 
 .challengePanel > p {
   margin: 8px 0 12px;
-  color: #718078;
+  color: light-dark(#718078, #b3c8bc);
   font-size: 10px;
   line-height: 1.6;
 }
@@ -571,7 +571,7 @@
 
 .answerRow label {
   padding-bottom: 9px;
-  color: #56675e;
+  color: light-dark(#56675e, #bfd1c7);
   font-size: 9px;
   font-weight: 750;
 }
@@ -590,7 +590,7 @@
 
 .feedback {
   margin: 9px 0 0;
-  color: #1d6650;
+  color: light-dark(#1d6650, #bcecde);
   font-size: 10px;
   font-weight: 650;
   line-height: 1.55;
@@ -599,7 +599,7 @@
 .hints {
   margin-top: 13px;
   padding-top: 11px;
-  border-top: 1px solid #ebefec;
+  border-top: 1px solid light-dark(#ebefec, #344d42);
 }
 
 .hints ol {
@@ -611,7 +611,7 @@
 
 .hints li {
   padding-left: 2px;
-  color: #64756b;
+  color: light-dark(#64756b, #b8ccc0);
   font-size: 10px;
   line-height: 1.6;
 }
@@ -622,24 +622,24 @@
 }
 
 .allHints {
-  color: #88938d;
+  color: light-dark(#88938d, #a8c0b3);
   font-size: 9px;
 }
 
 .nextProblemNote {
   margin: 0 23px 23px;
   padding: 15px 18px;
-  background: #f8faf8;
+  background: light-dark(#f8faf8, #1b2521);
 }
 
 .nextProblemNote strong {
-  color: #30473b;
+  color: light-dark(#30473b, #d0ddd6);
   font-size: 11px;
 }
 
 .nextProblemNote p {
   margin: 4px 0 0;
-  color: #6d7a72;
+  color: light-dark(#6d7a72, #b5c9bd);
   font-size: 10px;
   line-height: 1.65;
 }

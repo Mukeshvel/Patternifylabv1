@@ -3,8 +3,8 @@
   isolation: isolate;
   min-height: calc(100svh - 140px);
   overflow: hidden;
-  background: linear-gradient(155deg, #eff5ff 8%, #e2ebfc 66%, #e9f0fb);
-  color: #10234b;
+  background: linear-gradient(155deg, light-dark(#eff5ff, #1c2026) 8%, light-dark(#e2ebfc, #1f232a) 66%, light-dark(#e9f0fb, #1e2229));
+  color: light-dark(#10234b, #c9d6f0);
 }
 
 .surface::before,
@@ -23,7 +23,7 @@
   height: 32rem;
   border-radius: 50% 48% 0 0;
   transform: rotate(-22deg);
-  background: linear-gradient(125deg, transparent, #b9d4f88a 47%, #a5c5f4a1);
+  background: linear-gradient(125deg, transparent, light-dark(#b9d4f88a, #202d3f8a) 47%, light-dark(#a5c5f4a1, #243246a1));
 }
 
 .surface::after {
@@ -33,7 +33,7 @@
   height: 30rem;
   border-radius: 50%;
   transform: rotate(10deg);
-  background: #b5cff862;
+  background: light-dark(#b5cff862, #212d4062);
 }
 
 .content {
@@ -58,7 +58,7 @@
   height: 75%;
   border-radius: 85% 26% 65% 0;
   transform: rotate(-11deg);
-  background: linear-gradient(105deg, transparent, #c1d7fa9e 66%, #c0d7fa);
+  background: linear-gradient(105deg, transparent, light-dark(#c1d7fa9e, #1f2a3b9e) 66%, light-dark(#c0d7fa, #1f2a3c));
 }
 
 .hero h1 {
@@ -108,10 +108,10 @@
   gap: 12px;
   min-height: 167px;
   padding: 16px clamp(15px, 2vw, 24px);
-  border: 1px solid #f6faff;
+  border: 1px solid light-dark(#f6faff, #30483e);
   border-radius: 18px;
-  background: linear-gradient(135deg, #fff9, #f8fbffad);
-  box-shadow: 0 3px 4px #26447b20, 0 9px 19px #274e8821;
+  background: linear-gradient(135deg, light-dark(#fff9, #30413999), light-dark(#f8fbffad, #304139ad));
+  box-shadow: 0 3px 4px light-dark(#26447b20, rgb(0 0 0 / 0.20)), 0 9px 19px light-dark(#274e8821, rgb(0 0 0 / 0.21));
 }
 
 .card:last-child { grid-column: span 5; }
@@ -138,7 +138,7 @@
   display: grid;
   gap: 8px;
   margin: 0;
-  color: #182b51;
+  color: light-dark(#182b51, #c5d3ef);
   font-size: .93rem;
 }
 
@@ -149,17 +149,17 @@
   overflow: hidden;
   border: 0;
   border-radius: 100px;
-  background: #c7d1e6;
+  background: light-dark(#c7d1e6, #212b40);
 }
 
-.card progress::-webkit-progress-bar { background: #c7d1e6; }
+.card progress::-webkit-progress-bar { background: light-dark(#c7d1e6, #212b40); }
 .card progress::-webkit-progress-value { border-radius: 100px; background: linear-gradient(#62bb4c, #23892a); }
 .card progress::-moz-progress-bar { border-radius: 100px; background: linear-gradient(#62bb4c, #23892a); }
-.card :global(.stageProgress) a { width: fit-content; color: #125399; font-weight: 700; }
+.card :global(.stageProgress) a { width: fit-content; color: light-dark(#125399, #afcbe8); font-weight: 700; }
 
-:global(body):has(.surface) :global(.siteHeader) { border-color: #e5ecf9; background: #eef4fff5; }
-:global(body):has(.surface) :global(.siteNav) a[aria-current] { background: #c1e6fa; }
-:global(body):has(.surface) :global(.siteFooter) { background: #e3edfc; }
+:global(body):has(.surface) :global(.siteHeader) { border-color: light-dark(#e5ecf9, #333c4d); background: light-dark(#eef4fff5, #1c2026f5); }
+:global(body):has(.surface) :global(.siteNav) a[aria-current] { background: light-dark(#c1e6fa, #1f313b); }
+:global(body):has(.surface) :global(.siteFooter) { background: light-dark(#e3edfc, #1f242a); }
 
 @media (max-width: 780px) {
   .cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }

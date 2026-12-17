@@ -1,19 +1,23 @@
 @import "tailwindcss";
 
 :root {
-  --paper: #f7f8f5;
-  --surface: #ffffff;
-  --ink: #182521;
-  --muted: #60716b;
-  --line: #dce4df;
-  --green: #1d6650;
-  --green-dark: #164f3e;
-  --green-soft: #e6f1eb;
-  --gold: #c3983b;
-  --gold-soft: #f7efd9;
-  --blue-soft: #e9eff5;
+  --paper: light-dark(#f7f8f5, #111815);
+  --surface: light-dark(#ffffff, #1a2420);
+  --ink: light-dark(#182521, #e8f1ec);
+  --muted: light-dark(#60716b, #aabdb3);
+  --line: light-dark(#dce4df, #384b42);
+  --green: light-dark(#1d6650, #8cd5b5);
+  --green-dark: light-dark(#164f3e, #a6e5c9);
+  --green-soft: light-dark(#e6f1eb, #253e34);
+  --gold: light-dark(#c3983b, #e2bd68);
+  --gold-soft: light-dark(#f7efd9, #392e1a);
+  --blue-soft: light-dark(#e9eff5, #263442);
   --radius: 20px;
   color-scheme: light;
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
 }
 
 * {
@@ -45,7 +49,7 @@ a {
 
 button:focus-visible,
 a:focus-visible {
-  outline: 3px solid #d9aa4d;
+  outline: 3px solid light-dark(#d9aa4d, #c4aa76);
   outline-offset: 3px;
 }
 
@@ -58,7 +62,7 @@ a:focus-visible {
   transform: translateY(-150%);
   border-radius: 8px;
   background: var(--ink);
-  color: white;
+  color: light-dark(white, #111815);
 }
 
 .skipLink:focus {
@@ -69,8 +73,8 @@ a:focus-visible {
   position: sticky;
   z-index: 10;
   top: 0;
-  border-bottom: 1px solid rgba(220, 228, 223, 0.9);
-  background: rgba(247, 248, 245, 0.94);
+  border-bottom: 1px solid light-dark(rgba(220, 228, 223, 0.9), #375246e6);
+  background: light-dark(rgba(247, 248, 245, 0.94), #1c2622f0);
   backdrop-filter: blur(14px);
 }
 
@@ -134,7 +138,7 @@ a:focus-visible {
   align-items: center;
   padding: 0 11px;
   border-radius: 10px;
-  color: #50625b;
+  color: light-dark(#50625b, #c2d3cc);
   font-size: 13px;
   font-weight: 600;
   white-space: nowrap;
@@ -258,7 +262,7 @@ a:focus-visible {
 
 .buttonPrimary {
   background: var(--green);
-  color: white;
+  color: light-dark(white, #111815);
 }
 
 .buttonPrimary:hover {
@@ -272,7 +276,7 @@ a:focus-visible {
 }
 
 .buttonSecondary:hover {
-  border-color: #b8c8bf;
+  border-color: light-dark(#b8c8bf, #3f5f4d);
 }
 
 .heroMeta {
@@ -280,7 +284,7 @@ a:focus-visible {
   flex-wrap: wrap;
   gap: 18px;
   margin-top: 29px;
-  color: #6c7b75;
+  color: light-dark(#6c7b75, #b5c9c1);
   font-size: 12px;
   font-weight: 600;
 }
@@ -306,12 +310,12 @@ a:focus-visible {
   position: relative;
   overflow: hidden;
   padding: 24px;
-  border: 1px solid #dce5df;
+  border: 1px solid light-dark(#dce5df, #375246);
   border-radius: 24px;
   background:
-    radial-gradient(circle at 87% 8%, rgba(220, 235, 226, 0.9), transparent 33%),
-    #fff;
-  box-shadow: 0 18px 48px rgba(33, 61, 49, 0.08);
+    radial-gradient(circle at 87% 8%, light-dark(rgba(220, 235, 226, 0.9), #243129e6), transparent 33%),
+    light-dark(#fff, #19221e);
+  box-shadow: 0 18px 48px light-dark(rgba(33, 61, 49, 0.08), rgb(0 0 0 / 0.13));
 }
 
 .previewTop {
@@ -322,7 +326,7 @@ a:focus-visible {
 }
 
 .previewKicker {
-  color: #77867f;
+  color: light-dark(#77867f, #b0c6bb);
   font-size: 11px;
   font-weight: 800;
   letter-spacing: 0.1em;
@@ -340,7 +344,7 @@ a:focus-visible {
   padding: 5px 9px;
   border-radius: 999px;
   background: var(--gold-soft);
-  color: #805f1a;
+  color: light-dark(#805f1a, #ead9b5);
   font-size: 10px;
   font-weight: 750;
   white-space: nowrap;
@@ -358,30 +362,30 @@ a:focus-visible {
   display: grid;
   height: 65px;
   place-items: center;
-  border: 1px solid #e1e8e3;
+  border: 1px solid light-dark(#e1e8e3, #365145);
   border-radius: 11px;
-  background: #fbfcfa;
-  color: #3a4a43;
+  background: light-dark(#fbfcfa, #1b2420);
+  color: light-dark(#3a4a43, #cddbd5);
   font-size: 16px;
   font-weight: 700;
 }
 
 .arrayCellInWindow {
-  border-color: #91b7a4;
-  background: #e8f3ed;
-  color: #245b45;
+  border-color: light-dark(#91b7a4, #7dc7a2);
+  background: light-dark(#e8f3ed, #202b25);
+  color: light-dark(#245b45, #beedda);
 }
 
 .arrayCellBest {
-  border-color: #c8a557;
-  background: #f8f0dc;
-  color: #725516;
+  border-color: light-dark(#c8a557, #c4ab75);
+  background: light-dark(#f8f0dc, #342d1b);
+  color: light-dark(#725516, #ecdcbb);
 }
 
 .cellIndex {
   position: absolute;
   bottom: -21px;
-  color: #9aa59f;
+  color: light-dark(#9aa59f, #a0baac);
   font-size: 9px;
   font-weight: 500;
 }
@@ -401,13 +405,13 @@ a:focus-visible {
 }
 
 .pointerLabelGold {
-  color: #906e22;
+  color: light-dark(#906e22, #e8d6ad);
 }
 
 .previewDivider {
   height: 1px;
   margin: 21px 0 15px;
-  background: #e9eeeb;
+  background: light-dark(#e9eeeb, #212c27);
 }
 
 .previewEquation {
@@ -415,7 +419,7 @@ a:focus-visible {
   align-items: center;
   justify-content: space-between;
   gap: 12px;
-  color: #718078;
+  color: light-dark(#718078, #b3c8bc);
   font-size: 12px;
 }
 
@@ -431,7 +435,7 @@ a:focus-visible {
 
 .previewCaption {
   margin: 16px 0 0;
-  color: #6e7d76;
+  color: light-dark(#6e7d76, #b4c9bf);
   font-size: 11px;
 }
 
@@ -517,9 +521,9 @@ a:focus-visible {
 .featuredPattern {
   display: grid;
   padding: 29px;
-  border: 1px solid #d7e2db;
+  border: 1px solid light-dark(#d7e2db, #385442);
   border-radius: 24px;
-  background: linear-gradient(115deg, #edf4ee 0%, #f5f7f3 56%, #f2f4f0 100%);
+  background: linear-gradient(115deg, light-dark(#edf4ee, #1f2a25) 0%, light-dark(#f5f7f3, #1d2723) 56%, light-dark(#f2f4f0, #1e2924) 100%);
   grid-template-columns: minmax(0, 1fr) minmax(240px, 0.52fr);
   gap: 32px;
 }
@@ -535,7 +539,7 @@ a:focus-visible {
 .featuredPattern p {
   max-width: 580px;
   margin: 0;
-  color: #5d7066;
+  color: light-dark(#5d7066, #bbcec4);
   font-size: 14px;
 }
 
@@ -544,11 +548,11 @@ a:focus-visible {
   flex-direction: column;
   justify-content: center;
   padding-left: 25px;
-  border-left: 1px solid #d7e2db;
+  border-left: 1px solid light-dark(#d7e2db, #385442);
 }
 
 .featuredAsideLabel {
-  color: #75847c;
+  color: light-dark(#75847c, #b1c6bb);
   font-size: 10px;
   font-weight: 800;
   letter-spacing: 0.1em;
@@ -590,14 +594,14 @@ a:focus-visible {
   place-items: center;
   border-radius: 12px;
   background: var(--blue-soft);
-  color: #49657c;
+  color: light-dark(#49657c, #a7c9e6);
   font-size: 15px;
   font-weight: 800;
 }
 
 .featureCard:nth-child(2) .featureIcon {
   background: var(--gold-soft);
-  color: #8d6b20;
+  color: light-dark(#8d6b20, #e8d6ae);
 }
 
 .featureCard:nth-child(3) .featureIcon {
@@ -630,8 +634,8 @@ a:focus-visible {
 
 .patternCard:hover {
   transform: translateY(-2px);
-  border-color: #b9ccc0;
-  box-shadow: 0 10px 28px rgba(33, 61, 49, 0.07);
+  border-color: light-dark(#b9ccc0, #3e5e4a);
+  box-shadow: 0 10px 28px light-dark(rgba(33, 61, 49, 0.07), rgb(0 0 0 / 0.11));
 }
 
 .cardTopLine {
@@ -649,8 +653,8 @@ a:focus-visible {
   align-items: center;
   padding: 5px 9px;
   border-radius: 999px;
-  background: #f0f3f1;
-  color: #5d6d65;
+  background: light-dark(#f0f3f1, #1e2924);
+  color: light-dark(#5d6d65, #bccfc5);
   font-size: 10px;
   font-weight: 750;
 }
@@ -687,7 +691,7 @@ a:focus-visible {
   padding-top: 22px;
   align-items: center;
   justify-content: space-between;
-  color: #6c7b75;
+  color: light-dark(#6c7b75, #b5c9c1);
   font-size: 11px;
   font-weight: 650;
 }
@@ -725,7 +729,7 @@ a:focus-visible {
 
 .contentCard p,
 .markdownContent p {
-  color: #52635b;
+  color: light-dark(#52635b, #c1d2ca);
   font-size: 14px;
   line-height: 1.8;
 }
@@ -754,27 +758,27 @@ a:focus-visible {
 }
 
 .markdownContent li {
-  color: #52635b;
+  color: light-dark(#52635b, #c1d2ca);
   font-size: 14px;
 }
 
 .noticePanel {
   padding: 20px;
-  border: 1px solid #e4d8b7;
+  border: 1px solid light-dark(#e4d8b7, #68582d);
   border-radius: 16px;
-  background: #fbf7eb;
+  background: light-dark(#fbf7eb, #28261e);
 }
 
 .noticePanel strong {
   display: block;
   margin-bottom: 4px;
-  color: #72591f;
+  color: light-dark(#72591f, #ebdbb8);
   font-size: 13px;
 }
 
 .noticePanel p {
   margin: 0;
-  color: #736a55;
+  color: light-dark(#736a55, #cfc9bd);
   font-size: 12px;
   line-height: 1.7;
 }
@@ -805,18 +809,18 @@ a:focus-visible {
 }
 
 .difficultyEasy {
-  background: #e8f3e9;
-  color: #3b714a;
+  background: light-dark(#e8f3e9, #202b21);
+  color: light-dark(#3b714a, #afe8bf);
 }
 
 .difficultyMedium {
-  background: #fbf1dc;
-  color: #886616;
+  background: light-dark(#fbf1dc, #332b1a);
+  color: light-dark(#886616, #ead9b3);
 }
 
 .difficultyHard {
-  background: #f8e8e5;
-  color: #9c4b3e;
+  background: light-dark(#f8e8e5, #2b2120);
+  color: light-dark(#9c4b3e, #e4a9a0);
 }
 
 .problemCardActions {
@@ -829,9 +833,9 @@ a:focus-visible {
 
 .visualizerFrame {
   overflow: hidden;
-  border: 1px solid #dce4df;
+  border: 1px solid light-dark(#dce4df, #375246);
   border-radius: var(--radius);
-  background: #fff;
+  background: light-dark(#fff, #19221e);
 }
 
 .visualizerFrameHeader {
@@ -840,7 +844,7 @@ a:focus-visible {
   align-items: center;
   justify-content: space-between;
   gap: 12px;
-  border-bottom: 1px solid #e6ebe7;
+  border-bottom: 1px solid light-dark(#e6ebe7, #354f44);
 }
 
 .visualizerFrameHeader strong {
@@ -852,7 +856,7 @@ a:focus-visible {
   min-height: 170px;
   padding: 25px;
   place-items: center;
-  background: #fbfcfa;
+  background: light-dark(#fbfcfa, #1b2420);
 }
 
 .visualizerEmpty {
@@ -866,7 +870,7 @@ a:focus-visible {
   height: 44px;
   margin: 0 auto 13px;
   place-items: center;
-  border: 1px solid #cbdacf;
+  border: 1px solid light-dark(#cbdacf, #3a5742);
   border-radius: 14px;
   background: var(--green-soft);
   color: var(--green);
@@ -887,15 +891,15 @@ a:focus-visible {
 
 .visualizerFrameFooter {
   padding: 11px 20px;
-  border-top: 1px solid #e6ebe7;
-  color: #78867f;
+  border-top: 1px solid light-dark(#e6ebe7, #354f44);
+  color: light-dark(#78867f, #afc5ba);
   font-size: 10px;
 }
 
 .futureCard {
   min-height: 153px;
   padding: 20px;
-  background: #fbfcfa;
+  background: light-dark(#fbfcfa, #1b2420);
 }
 
 .futureCard h3 {
@@ -905,7 +909,7 @@ a:focus-visible {
 .futureCardStatus {
   display: inline-flex;
   margin-top: 13px;
-  color: #84918b;
+  color: light-dark(#84918b, #aac1b6);
   font-size: 10px;
   font-weight: 700;
   text-transform: uppercase;
@@ -943,7 +947,7 @@ a:focus-visible {
   align-items: start;
   grid-template-columns: 28px minmax(0, 1fr);
   gap: 10px;
-  color: #5d6d65;
+  color: light-dark(#5d6d65, #bccfc5);
   font-size: 13px;
 }
 
@@ -961,7 +965,7 @@ a:focus-visible {
 
 .siteFooter {
   border-top: 1px solid var(--line);
-  background: #f2f4f0;
+  background: light-dark(#f2f4f0, #1e2924);
 }
 
 .footerInner {
@@ -972,12 +976,12 @@ a:focus-visible {
   align-items: center;
   justify-content: space-between;
   gap: 18px;
-  color: #738078;
+  color: light-dark(#738078, #b2c7ba);
   font-size: 11px;
 }
 
 .footerInner strong {
-  color: #33433b;
+  color: light-dark(#33433b, #d1ddd7);
 }
 
 .footerLinks {
@@ -990,12 +994,42 @@ a:focus-visible {
   color: var(--green);
 }
 
+.themeControls {
+  display: flex;
+  flex: none;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+
+.themeControls button {
+  min-height: 32px;
+  padding: 4px 8px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--surface);
+  color: var(--ink);
+  cursor: pointer;
+  font: inherit;
+  font-weight: 650;
+  white-space: nowrap;
+}
+
+.themeControls button:hover,
+.themeControls button[aria-pressed="true"] {
+  background: var(--green-soft);
+  color: var(--green-dark);
+}
+
+.themeControls button[aria-pressed="true"] {
+  border-color: var(--green);
+}
+
 .backLink {
   display: inline-flex;
   margin-bottom: 20px;
   align-items: center;
   gap: 7px;
-  color: #718078;
+  color: light-dark(#718078, #b3c8bc);
   font-size: 12px;
   font-weight: 650;
 }
@@ -1018,7 +1052,7 @@ a:focus-visible {
 
 .emptyState {
   padding: 35px;
-  border: 1px dashed #cbd6cf;
+  border: 1px dashed light-dark(#cbd6cf, #3b5846);
   border-radius: var(--radius);
   color: var(--muted);
   text-align: center;
@@ -1109,7 +1143,7 @@ a:focus-visible {
 
   .featuredAside {
     padding: 17px 0 0;
-    border-top: 1px solid #d7e2db;
+    border-top: 1px solid light-dark(#d7e2db, #385442);
     border-left: 0;
   }
 
@@ -1222,6 +1256,7 @@ a:focus-visible {
 
   .footerInner {
     min-height: 100px;
+    padding-block: 12px;
     align-items: flex-start;
     justify-content: center;
     flex-direction: column;

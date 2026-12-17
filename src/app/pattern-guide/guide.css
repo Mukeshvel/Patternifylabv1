@@ -1,10 +1,10 @@
 .guideSurface {
   overflow: clip;
   background:
-    radial-gradient(ellipse at 100% 0%, #e8e0fb 0%, transparent 37%),
-    radial-gradient(ellipse at 0% 20%, #ece6fb 0%, transparent 42%),
-    linear-gradient(150deg, #f8f6fe, #f3f5ff 50%, #ecf8fb);
-  color: #15284e;
+    radial-gradient(ellipse at 100% 0%, light-dark(#e8e0fb, #211a32) 0%, transparent 37%),
+    radial-gradient(ellipse at 0% 20%, light-dark(#ece6fb, #221f2a) 0%, transparent 42%),
+    linear-gradient(150deg, light-dark(#f8f6fe, #1b2420), light-dark(#f3f5ff, #1b1d25) 50%, light-dark(#ecf8fb, #1e2628));
+  color: light-dark(#15284e, #c7d4ef);
 }
 
 .patternGuide {
@@ -30,7 +30,7 @@
   width: 53%;
   height: 98%;
   border-radius: 79% 20% 50% 20%;
-  background: linear-gradient(130deg, transparent 5%, #cce0fe, #e6d9f9);
+  background: linear-gradient(130deg, transparent 5%, light-dark(#cce0fe, #1c2737), light-dark(#e6d9f9, #251b34));
   transform: rotate(-12deg);
   content: "";
 }
@@ -38,7 +38,7 @@
 .patternGuide .guideHero h1 {
   max-width: 70%;
   margin: 0 0 .5rem;
-  color: #13234c;
+  color: light-dark(#13234c, #c8d3ef);
   font: 700 clamp(2.5rem, 5.7vw, 4.5rem)/1 Georgia, serif;
   letter-spacing: -.05em;
 }
@@ -62,26 +62,26 @@
 .guideNav, .guideAnswer ul { display: flex; flex-wrap: wrap; gap: .4rem 1rem; padding: 0; list-style: none; }
 
 .guideNav a, .guideAnswer a, .guideEntry a {
-  color: #15594f;
+  color: light-dark(#15594f, #c3eee8);
   text-decoration: underline;
   text-underline-offset: .2em;
 }
 
-.guideNav { position: relative; padding: 0 8px .65rem; border-bottom: 1px solid #cad8f5; }
+.guideNav { position: relative; padding: 0 8px .65rem; border-bottom: 1px solid light-dark(#cad8f5, #293b60); }
 .guideNav a { padding: .35rem .5rem; font-weight: 700; border-radius: 6px; }
-.guideNav a:hover { background: #e0eaf8; }
+.guideNav a:hover { background: light-dark(#e0eaf8, #21252c); }
 
 .guideSection {
-  --bar: #d9e8ff;
-  --edge: #cddcf5;
-  --card: #f6f9ff;
+  --bar: light-dark(#d9e8ff, #1a2432);
+  --edge: light-dark(#cddcf5, #293d60);
+  --card: light-dark(#f6f9ff, #1b2420);
   margin-top: 20px;
   scroll-margin-top: 7rem;
 }
 
-.guideSection:nth-of-type(3n + 2) { --bar: #e7ddfc; --edge: #dfd2f5; --card: #f9f5fe; }
-.guideSection:nth-of-type(3n + 3) { --bar: #ffe3d8; --edge: #efdbd5; --card: #fff8f6; }
-.guideSection#pattern-index { --bar: #ceefeb; --edge: #c1e3e4; --card: #f3fbfc; }
+.guideSection:nth-of-type(3n + 2) { --bar: light-dark(#e7ddfc, #221a32); --edge: light-dark(#dfd2f5, #3d285e); --card: light-dark(#f9f5fe, #1b2521); }
+.guideSection:nth-of-type(3n + 3) { --bar: light-dark(#ffe3d8, #33211a); --edge: light-dark(#efdbd5, #523d36); --card: light-dark(#fff8f6, #1b2420); }
+.guideSection#pattern-index { --bar: light-dark(#ceefeb, #1e3b37); --edge: light-dark(#c1e3e4, #2c6466); --card: light-dark(#f3fbfc, #1c2622); }
 
 .guideSection h2 {
   display: flex;
@@ -91,8 +91,8 @@
   margin: 0 0 8px;
   padding: 4px 19px;
   border-radius: 100px;
-  background: linear-gradient(115deg, #ffffff72, transparent), var(--bar);
-  color: #142447;
+  background: linear-gradient(115deg, light-dark(#ffffff72, #30413972), transparent), var(--bar);
+  color: light-dark(#142447, #c9d5f0);
   font: 700 clamp(1.35rem, 2.65vw, 2rem)/1.05 Georgia, serif;
 }
 
@@ -118,7 +118,7 @@
   border: 1px solid var(--edge);
   border-radius: 13px;
   background: var(--card);
-  box-shadow: 0 4px 10px #253d7010;
+  box-shadow: 0 4px 10px light-dark(#253d7010, rgb(0 0 0 / 0.10));
 }
 
 .guideCase summary { cursor: pointer; padding: .7rem .95rem; font-size: .88rem; font-weight: 700; }
@@ -134,10 +134,10 @@
 .guidePrompt input {
   width: 100%;
   padding: .46rem .62rem;
-  border: 1px solid #aab9d2;
+  border: 1px solid light-dark(#aab9d2, #30486f);
   border-radius: 7px;
-  background: #ffffffa6;
-  color: #15284e;
+  background: light-dark(#ffffffa6, #304139a6);
+  color: light-dark(#15284e, #c7d4ef);
   font: inherit;
   font-size: .9rem;
 }
@@ -151,7 +151,7 @@
   align-items: center;
   gap: .4rem 1rem;
   padding: .65rem 0;
-  border-bottom: 1px solid #d3e5eb;
+  border-bottom: 1px solid light-dark(#d3e5eb, #374c53);
 }
 
 .guideEntry:last-child { border: 0; }
@@ -159,8 +159,8 @@
 .guideEntry dd, .guideEntry p { margin: 0; }
 .guideEntry p { margin-top: .17rem; font-size: .9rem; }
 
-body:has(.guideSurface) .siteHeader { background: #f5f1fcf2; border-color: #e6dff5; }
-body:has(.guideSurface) .siteFooter { background: #edf2fb; }
+body:has(.guideSurface) .siteHeader { background: light-dark(#f5f1fcf2, #201c26f2); border-color: light-dark(#e6dff5, #3d344e); }
+body:has(.guideSurface) .siteFooter { background: light-dark(#edf2fb, #1d2128); }
 
 @media (max-width: 620px) {
   .patternGuide { width: calc(100% - 28px); padding-bottom: 30px; }
