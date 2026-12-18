@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 
 import lessonCards from "./lesson-cards.json";
 import { StepControls } from "./StepControls";
@@ -14,31 +14,22 @@ type LessonStep = {
 };
 
 const cards: Record<string, { steps: LessonStep[]; code: string[] }> = lessonCards;
-// Coordinates of the diagram inside the source lesson's fixed desktop layout.
+const animationsUrl = "https://patternifyanimations.vercel.app/";
+// Coordinates of the diagram in the embedded player's desktop layout.
 const stage = { left: 306, top: 164, width: 510, height: 540 };
 
 export default function AnimationViewer({ lesson, title, initialStep }: { lesson: string; title: string; initialStep?: number }) {
-  const [step, setStep] = useState(initialStep ?? 1);
   const sourceLesson = lesson === "fast-slow-pointers" ? "fast-slow" : lesson;
   const content = cards[sourceLesson];
+  const requestedStep = initialStep ?? 1;
+  const [step, setStep] = useState(
+    Number.isInteger(requestedStep) && requestedStep >= 1 && requestedStep <= content.steps.length
+      ? requestedStep : 1,
+  );
   const current = content.steps[step - 1];
+  const animationUrl = `${animationsUrl}#/${sourceLesson}/${step}`;
   const viewport = useRef<HTMLDivElement>(null);
-  const [playerDocument, setPlayerDocument] = useState<Document | null>(null);
   const [scale, setScale] = useState(1);
-
-  useEffect(() => {
-    if (initialStep && Number.isInteger(initialStep) && initialStep >= 1 && initialStep <= content.steps.length) {
-      setStep(initialStep);
-    }
-  }, [content.steps.length, initialStep]);
-
-  // A locally served player can finish loading before React hydrates the page.
-  const connectPlayer = useCallback((frame: HTMLIFrameElement | null) => {
-    const doc = frame?.contentDocument;
-    if (doc?.body && doc.location.pathname === "/atlas-lessons/player.html") {
-      setPlayerDocument(doc);
-    }
-  }, []);
 
   useEffect(() => {
     const element = viewport.current;
@@ -49,30 +40,6 @@ export default function AnimationViewer({ lesson, title, initialStep }: { lesson
     observer.observe(element);
     return () => observer.disconnect();
   }, []);
-
-  useEffect(() => {
-    if (!playerDocument) return;
-
-    // The source player rebuilds its scene on hash changes. Its step buttons
-    // update the existing scene and preserve the animation between states.
-    const selectStep = () => {
-      const button = playerDocument.querySelector<HTMLButtonElement>(
-        `button[data-step="${step - 1}"]`
-      );
-      if (!button) return false;
-
-      const targetHash = `#/${sourceLesson}/${step}`;
-      if (playerDocument.location.hash !== targetHash) button.click();
-      return true;
-    };
-
-    if (selectStep()) return;
-    const observer = new MutationObserver(() => {
-      if (selectStep()) observer.disconnect();
-    });
-    observer.observe(playerDocument.body, { childList: true, subtree: true });
-    return () => observer.disconnect();
-  }, [playerDocument, sourceLesson, step]);
 
   return (
     <section className="animationViewer" aria-label={title + " animation"}>
@@ -97,12 +64,13 @@ export default function AnimationViewer({ lesson, title, initialStep }: { lesson
           </section>
         </div>
         <div className="lessonAnimation">
-          <div className="animationViewport" data-pattern={lesson} ref={viewport}>
+          <div className="animationViewport" ref={viewport}>
             <iframe
               title={title + " animation, step " + step}
-              src={`/atlas-lessons/player.html#/${sourceLesson}/1`}
-              ref={connectPlayer}
-              onLoad={(event) => connectPlayer(event.currentTarget)}
+              src={animationUrl}
+              sandbox="allow-scripts allow-same-origin"
+              referrerPolicy="no-referrer"
+              aria-hidden="true"
               tabIndex={-1}
               scrolling="no"
               style={{ transform: `scale(${scale}) translate(-${stage.left}px, -${stage.top}px)` }}
@@ -110,7 +78,10 @@ export default function AnimationViewer({ lesson, title, initialStep }: { lesson
           </div>
           <StepControls className="animationSteps" label="Animation steps"
             titles={content.steps.map((item) => item.title)} current={step - 1}
-            disabled={!playerDocument} onSelect={(index) => setStep(index + 1)} />
+            onSelect={(index) => setStep(index + 1)} />
+          <a className="animationSourceLink" href={animationUrl} target="_blank" rel="noreferrer">
+            Open in Patternify Animations <span aria-hidden="true">↗</span>
+          </a>
         </div>
       </div>
     </section>

@@ -9,7 +9,7 @@ export function LessonVisual({ scene, title, step }: { scene: string; title: str
     <div>
       {Object.hasOwn(traces, scene)
         ? <OriginalTrace key={scene} scene={scene as keyof typeof traces} />
-        : <AnimationViewer key={scene} lesson={scene} title={title} initialStep={step ? Number(step) : undefined} />}
+        : <AnimationViewer key={`${scene}:${step ?? ""}`} lesson={scene} title={title} initialStep={step ? Number(step) : undefined} />}
     </div>
   );
 }

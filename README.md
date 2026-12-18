@@ -13,9 +13,9 @@ set. Students can switch stages freely and record completion in their browser.
 
 The curriculum takes its topic sequence from [Striver’s A2Z sheet](https://takeuforward.org/prep-hub/strivers-a2z-dsa-sheet)
 and its pattern focus from [Striver’s interview patterns](https://takeuforward.org/prep-hub/strivers-180-master-dsa-patterns).
-The selection and practice notes are curated for this app. The source animations are from
-[Algo Lab by Dilum Sanjaya](https://byte-sized-algorithms.vercel.app/). The pinned player assets
-are served from public/assets; the host handles layout, color filters and step controls.
+The selection and practice notes are curated for this app. The lesson player loads live from
+[Patternify Animations](https://patternifyanimations.vercel.app/). The in-app step notes and
+pseudocode include material originally imported from Algo Lab by Dilum Sanjaya.
 
 ## Requirements
 
