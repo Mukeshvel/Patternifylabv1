@@ -4,7 +4,6 @@
 .animationViewer { margin-bottom: 1.6rem; padding: .75rem; background: light-dark(white, #19221e); border: 1px solid light-dark(#d0d9e5, #384454); border-radius: 12px; }
 .animationViewport { position: relative; width: min(100%, 460px); aspect-ratio: 510 / 540; margin: auto; overflow: hidden; border-radius: 8px; }
 .animationViewport iframe { position: absolute; inset: 0 auto auto 0; width: 1280px; height: 930px; max-width: none; border: 0; pointer-events: none; transform-origin: top left; }
-.animationSourceLink { display: block; width: fit-content; margin: .5rem auto 0; color: var(--accent); font-size: .875rem; text-decoration: underline; }
 .animationSteps { display: flex; justify-content: center; gap: clamp(3px, 1vw, 9px); margin: .8rem auto .2rem; }
 .animationSteps button { flex: 0 1 44px; min-width: 0; min-height: 44px; border: 1px solid light-dark(#c9d5e7, #394455); border-radius: 8px; color: light-dark(#23416d, #b8cdeb); background: light-dark(white, #19221e); font: inherit; cursor: pointer; }
 .animationSteps button[aria-pressed=true] { background: #214dd2; border-color: light-dark(#214dd2, #6c81c0); color: white; font-weight: bold; }

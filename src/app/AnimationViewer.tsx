@@ -79,9 +79,6 @@ export default function AnimationViewer({ lesson, title, initialStep }: { lesson
           <StepControls className="animationSteps" label="Animation steps"
             titles={content.steps.map((item) => item.title)} current={step - 1}
             onSelect={(index) => setStep(index + 1)} />
-          <a className="animationSourceLink" href={animationUrl} target="_blank" rel="noreferrer">
-            Open in Patternify Animations <span aria-hidden="true">↗</span>
-          </a>
         </div>
       </div>
     </section>
