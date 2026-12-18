@@ -34,11 +34,17 @@
 .lessonText { display: grid; min-width: 0; gap: .9rem; }
 
 .lessonNavigation {
+  position: sticky;
+  top: 77px;
+  z-index: 5;
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: .75rem;
+  padding-block: .4rem;
   margin-bottom: 1.6rem;
 }
+
+#lesson-start { scroll-margin-top: 88px; }
 
 .lessonNavigation a {
   display: grid;

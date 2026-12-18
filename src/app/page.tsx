@@ -113,7 +113,7 @@ export default async function Home({searchParams}: {searchParams: Promise<{stage
       {topic ? <Link className={overview.backLink} href={"/?stage=" + stage.id}>
         <span aria-hidden="true">←</span> Back to {stage.title}
       </Link> : <p className="studioLabel">Stage {stages.indexOf(stage) + 1} of {stages.length}</p>}
-      <h1>{topic?.title ?? stage.title}</h1>
+      <h1 id={topic ? "lesson-start" : undefined}>{topic?.title ?? stage.title}</h1>
       {isOverview && <>
         <p>{stage.description}</p>
         <div className={overview.stageActions}>
@@ -127,11 +127,11 @@ export default async function Home({searchParams}: {searchParams: Promise<{stage
         <Link aria-current={scene === id ? "page" : undefined} href={`/?pattern=${topic.id}&scene=${id}`} key={id}>{sceneName(id)}</Link>)}</nav>}
       <LessonVisual scene={scene} title={sceneName(scene)} step={query.lessonStep} />
       <nav className="lessonNavigation" aria-label="Previous and next lessons">
-        {previousLesson && <Link href={previousLesson.href}>
+        {previousLesson && <Link href={`${previousLesson.href}#lesson-start`}>
           <span><span aria-hidden="true">← </span>Previous lesson</span>
           <strong>{previousLesson.title}</strong>
         </Link>}
-        {nextLesson && <Link href={nextLesson.href} className="nextLesson">
+        {nextLesson && <Link href={`${nextLesson.href}#lesson-start`} className="nextLesson">
           <span>Next lesson<span aria-hidden="true"> →</span></span>
           <strong>{nextLesson.title}</strong>
         </Link>}
